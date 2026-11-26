@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | Hotel Guest Management System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-app {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+            background: #f3f6f9;
+            color: #172b3a;
+        }
+
+        .admin-sidebar {
+            padding: 28px 18px;
+            background: #08233c;
+            color: #fff;
+        }
+
+        .admin-brand {
+            margin: 0 0 30px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .admin-brand span {
+            display: block;
+            color: #b8cbd8;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .admin-nav {
+            display: grid;
+            gap: 7px;
+        }
+
+        .admin-nav button,
+        .admin-logout {
+            border: 0;
+            border-radius: 7px;
+            padding: 12px;
+            background: transparent;
+            color: #e6eef4;
+            cursor: pointer;
+            font: inherit;
+            text-align: left;
+        }
+
+        .admin-nav button:hover,
+        .admin-nav button[aria-current="page"] {
+            background: #173c59;
+            color: #fff;
+        }
+
+        .admin-main {
+            min-width: 0;
+            padding: 28px clamp(16px, 4vw, 48px);
+        }
+
+        .admin-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .admin-topbar h1 {
+            margin: 0;
+            color: #08233c;
+            font-size: clamp(24px, 3vw, 34px);
+        }
+
+        .admin-topbar p {
+            margin: 5px 0 0;
+            color: #627482;
+        }
+
+        .admin-logout {
+            background: #fff;
+            color: #173c59;
+            border: 1px solid #d9e2e8;
+        }
+
+        .admin-panel {
+            padding: 22px;
+            border: 1px solid #e1e8ed;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 6px 20px #08233c0b;
+        }
+
+        .admin-panel h2 {
+            margin: 0 0 16px;
+            color: #08233c;
+            font-size: 20px;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .admin-stat {
+            padding: 18px;
+            border: 1px solid #e1e8ed;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .admin-stat span {
+            display: block;
+            color: #617382;
+            font-size: 13px;
+        }
+
+        .admin-stat strong {
+            display: block;
+            margin-top: 8px;
+            color: #08233c;
+            font-size: 25px;
+        }
+
+        .admin-section[hidden] {
+            display: none;
+        }
+
+        .admin-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .admin-section-heading h2 {
+            margin: 0;
+        }
+
+        .admin-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            min-width: 105px;
+            padding: 11px 10px;
+            border-bottom: 1px solid #e7edf1;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .admin-table thead th {
+            background: #f5f8fa;
+            color: #455d6d;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .admin-table input,
+        .admin-table select,
+        .admin-input {
+            width: 100%;
+            min-width: 105px;
+            border: 1px solid #cbd7df;
+            border-radius: 6px;
+            padding: 8px;
+            background: #fff;
+            color: #172b3a;
+            font: inherit;
+        }
+
+        .admin-action {
+            border: 0;
+            border-radius: 6px;
+            padding: 8px 11px;
+            background: #0c6382;
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            white-space: nowrap;
+        }
+
+        .admin-action:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .admin-add-room {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            align-items: end;
+            margin-bottom: 18px;
+        }
+
+        .admin-add-room label {
+            display: grid;
+            gap: 5px;
+            color: #455d6d;
+            font-size: 13px;
+        }
+
+        .admin-message {
+            min-height: 1.5em;
+            margin: 12px 0;
+            color: #526977;
+        }
+
+        .admin-message.is-error {
+            color: #ad2f31;
+        }
+
+        .admin-empty {
+            padding: 24px;
+            color: #637785;
+            text-align: center;
+        }
+
+        .admin-wide-cell {
+            min-width: 220px !important;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-muted {
+            color: #677b88;
+        }
+
+        @media (max-width: 760px) {
+            .admin-app {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-sidebar {
+                padding: 16px;
+            }
+
+            .admin-brand {
+                margin-bottom: 14px;
+            }
+
+            .admin-nav {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .admin-nav button {
+                padding: 9px;
+                font-size: 13px;
+            }
+
+            .admin-main {
+                padding-top: 20px;
+            }
+        }
+
+        @media print {
+            .admin-sidebar,
+            .admin-topbar,
+            .admin-action,
+            .admin-nav {
+                display: none !important;
+            }
+
+            .admin-app {
+                display: block;
+                background: #fff;
+            }
+
+            .admin-main {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-app">
+
+    <aside class="admin-sidebar">
+        <p class="admin-brand">
+            HOTEL MANAGEMENT
+            <span>Administrator workspace</span>
+        </p>
+
+        <nav class="admin-nav" aria-label="Dashboard modules">
+            <button type="button" data-section="overview" aria-current="page">Overview</button>
+            <button type="button" data-section="rooms">Rooms</button>
+            <button type="button" data-section="guests">Guests</button>
+            <button type="button" data-section="bookings">Bookings</button>
+            <button type="button" data-section="orders">Restaurant &amp; Dining</button>
+            <button type="button" data-section="requests">Service Requests</button>
+            <button type="button" data-section="events">Event Inquiries</button>
+            <button type="button" data-section="staff">Staff Assignments</button>
+            <button type="button" data-section="payments">Payments &amp; Reports</button>
+            <button type="button" data-section="settings">Hotel Settings</button>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <h1 id="pageTitle">Hotel overview</h1>
+                <p id="welcomeMessage">Checking administrator session...</p>
+            </div>
+
+            <button type="button" class="admin-logout" id="logoutButton">
+                Sign out
+            </button>
+        </header>
+
+        <p class="admin-message" id="dashboardMessage"
+           role="status" aria-live="polite"></p>
+
+        <section class="admin-section" id="section-overview">
+            <div class="admin-stats" id="overviewStats"></div>
+
+            <div class="admin-panel">
+                <h2>Recent guest activity</h2>
+                <div class="admin-table-wrap" id="recentActivity"></div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-rooms" hidden>
+            <div class="admin-panel">
+                <div class="admin-section-heading">
+                    <h2>Room inventory</h2>
+                </div>
+
+                <form id="addRoomForm" class="admin-add-room">
+                    <label>
+                        Room number
+                        <input name="room_number" required maxlength="20">
+                    </label>
+
+                    <label>
+                        Room type
+                        <select name="room_type" required>
+                            <option value="">Select type</option>
+                            <option>Single</option>
+                            <option>Twin</option>
+                            <option>Triple</option>
+                            <option>Family</option>
+                            <option>Suite</option>
+                            <option>Deluxe</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Nightly rate
+                        <input name="price_per_night" type="number"
+                               min="0" step="0.01" required>
+                    </label>
+
+                    <label>
+                        Availability
+                        <select name="status">
+                            <option>Available</option>
+                            <option>Occupied</option>
+                            <option>Maintenance</option>
+                        </select>
+                    </label>
+
+                    <button class="admin-action" type="submit">
+                        Add room
+                    </button>
+                </form>
+
+                <div class="admin-table-wrap" id="roomsTable"></div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-guests" hidden>
+            <div class="admin-panel">
+                <h2>Guest records</h2>
+                <div class="admin-table-wrap" id="guestsTable"></div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-bookings" hidden>
+            <div class="admin-panel">
+                <h2>Bookings and check-in</h2>
+                <div class="admin-table-wrap" id="bookingsTable"></div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-orders" hidden>
+            <div class="admin-panel">
+                <h2>Restaurant &amp; dining orders</h2>
+                <div class="admin-table-wrap" id="ordersTable"></div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-requests" hidden>
+            <div class="admin-panel">
+                <h2>Guest service requests</h2>
+                <div class="admin-table-wrap" id="requestsTable"></div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-events" hidden>
+            <div class="admin-panel">
+                <h2>Event inquiries and bookings</h2>
+                <div class="admin-table-wrap" id="eventsTable"></div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-staff" hidden>
+            <div class="admin-panel">
+                <h2>Staff task assignments</h2>
+
+                <p class="admin-muted">
+                    Assign or change a team member in Restaurant &amp; Dining
+                    or Service Requests.
+                </p>
+
+                <div class="admin-table-wrap" id="staffTable"></div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-payments" hidden>
+            <div class="admin-stats" id="paymentStats"></div>
+
+            <div class="admin-panel">
+                <div class="admin-section-heading">
+                    <h2>Booking payment report</h2>
+
+                    <button class="admin-action"
+                            type="button"
+                            id="printReportButton">
+                        Print report
+                    </button>
+                </div>
+
+                <div class="admin-table-wrap" id="paymentsTable"></div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="section-settings" hidden>
+            <div class="admin-panel">
+                <h2>Hotel information</h2>
+
+                <form id="hotelSettingsForm" class="admin-add-room">
+
+                    <label>
+                        Hotel name
+                        <input name="hotel_name" maxlength="150">
+                    </label>
+
+                    <label>
+                        Address
+                        <input name="address" maxlength="255">
+                    </label>
+
+                    <label>
+                        Phone
+                        <input name="phone" maxlength="50">
+                    </label>
+
+                    <label>
+                        Email
+                        <input name="email"
+                               type="email"
+                               maxlength="150">
+                    </label>
+
+                    <label>
+                        Website
+                        <input name="website" maxlength="150">
+                    </label>
+
+                    <button class="admin-action" type="submit">
+                        Save hotel information
+                    </button>
+
+                </form>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    /*
+     * ============================================================
+     * ROYAL HAVEN HOTEL
+     * ADMIN DASHBOARD API CONFIGURATION
+     * ============================================================
+     *
+     * Node.js / Express backend:
+     * http://localhost:3000
+     *
+     * IMPORTANT:
+     * Do not build this URL from the Live Server hostname.
+     * The backend is always on port 3000.
+     */
+
+    const API_URL = "http://localhost:3000";
+
+
+    /*
+     * ============================================================
+     * PAGE TITLES
+     * ============================================================
+     */
+
+    const pageTitles = {
+        overview: "Hotel overview",
+        rooms: "Room inventory",
+        guests: "Guest records",
+        bookings: "Bookings",
+        orders: "Restaurant & Dining",
+        requests: "Service requests",
+        events: "Event inquiries",
+        staff: "Staff assignments",
+        payments: "Payments & Reports",
+        settings: "Hotel settings"
+    };
+
+
+    /*
+     * ============================================================
+     * DASHBOARD STATE
+     * ============================================================
+     */
+
+    let dashboardData = {};
+    let sessionExpired = false;
+
+
+    /*
+     * ============================================================
+     * GENERAL DOM HELPER
+     * ============================================================
+     */
+
+    function element(tag, text, className) {
+
+        const item = document.createElement(tag);
+
+        if (text !== undefined && text !== null) {
+            item.textContent = String(text);
+        }
+
+        if (className) {
+            item.className = className;
+        }
+
+        return item;
+    }
+
+
+    /*
+     * ============================================================
+     * MONEY FORMATTER
+     * ============================================================
+     */
+
+    function money(value) {
+
+        const amount = Number(value);
+
+        return Number.isFinite(amount)
+            ? `${amount.toLocaleString()} UGX`
+            : "—";
+    }
+
+
+    /*
+     * ============================================================
+     * CENTRAL API REQUEST FUNCTION
+     * ============================================================
+     *
+     * IMPORTANT FIX:
+     *
+     * Content-Type is only sent when a request actually has a body.
+     * GET requests do not receive Content-Type: application/json.
+     *
+     * This avoids unnecessary CORS preflight requests.
+     */
+
+    async function api(path, options = {}) {
+
+        const requestOptions = {
+            credentials: "include",
+            cache: "no-store",
+            ...options
+        };
+
+        const headers = {
+            Accept: "application/json",
+            ...(options.headers || {})
+        };
+
+        const method = String(
+            requestOptions.method || "GET"
+        ).toUpperCase();
+
+        if (
+            requestOptions.body !== undefined &&
+            requestOptions.body !== null &&
+            method !== "GET" &&
+            method !== "HEAD"
+        ) {
+            headers["Content-Type"] = "application/json";
+        }
+
+        requestOptions.headers = headers;
+
+        const cleanPath = path.startsWith("/")
+            ? path
+            : `/${path}`;
+
+        const requestUrl = `${API_URL}${cleanPath}`;
+
+        let response;
+
+        try {
+
+            response = await fetch(
+                requestUrl,
+                requestOptions
+            );
+
+        } catch (networkError) {
+
+            const error = new Error(
+                `Unable to connect to the hotel API at ${API_URL}. ` +
+                `Make sure the Node.js server is running on port 3000.`
+            );
+
+            error.networkError = true;
+            error.originalError = networkError;
+
+            throw error;
+        }
+
+
+        /*
+         * Read server response.
+         */
+
+        let result = null;
+
+        const contentType =
+            response.headers.get("content-type") || "";
+
+        if (contentType.includes("application/json")) {
+
+            try {
+                result = await response.json();
+            } catch {
+                result = null;
+            }
+
+        } else {
+
+            try {
+                const text = await response.text();
+
+                result = text
+                    ? { message: text }
+                    : null;
+
+            } catch {
+                result = null;
+            }
+        }
+
+
+        /*
+         * Authentication failure.
+         */
+
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+
+            const error = new Error(
+                result?.message ||
+                "Administrator authentication is required."
+            );
+
+            error.status = response.status;
+
+            throw error;
+        }
+
+
+        /*
+         * Route does not exist.
+         */
+
+        if (response.status === 404) {
+
+            const error = new Error(
+                result?.message ||
+                `API route not found: ${cleanPath}`
+            );
+
+            error.status = 404;
+            error.apiPath = cleanPath;
+
+            throw error;
+        }
+
+
+        /*
+         * Other server errors.
+         */
+
+        if (!response.ok) {
+
+            const error = new Error(
+                result?.message ||
+                `The server returned HTTP ${response.status}.`
+            );
+
+            error.status = response.status;
+
+            throw error;
+        }
+
+
+        /*
+         * Backend may explicitly return:
+         * { success: false }
+         */
+
+        if (result && result.success === false) {
+
+            const error = new Error(
+                result.message ||
+                "The request could not be completed."
+            );
+
+            error.status = response.status;
+
+            throw error;
+        }
+
+
+        return result || {};
+    }
+
+
+    /*
+     * ============================================================
+     * DASHBOARD MESSAGE
+     * ============================================================
+     */
+
+    function setMessage(message, isError = false) {
+
+        const target =
+            document.getElementById("dashboardMessage");
+
+        target.textContent = message || "";
+
+        target.className =
+            `admin-message${isError ? " is-error" : ""}`;
+    }
+
+
+    /*
+     * ============================================================
+     * TABLE BUILDER
+     * ============================================================
+     */
+
+    function makeTable(headers, rows) {
+
+        const table =
+            element("table", null, "admin-table");
+
+        const thead =
+            document.createElement("thead");
+
+        const headRow =
+            document.createElement("tr");
+
+        headers.forEach(label => {
+
+            headRow.appendChild(
+                element("th", label)
+            );
+
+        });
+
+        thead.appendChild(headRow);
+
+        const tbody =
+            document.createElement("tbody");
+
+        rows.forEach(row => {
+
+            tbody.appendChild(row);
+
+        });
+
+        table.append(thead, tbody);
+
+        return table;
+    }
+
+
+    /*
+     * ============================================================
+     * EMPTY TABLE MESSAGE
+     * ============================================================
+     */
+
+    function appendEmpty(container, text) {
+
+        container.replaceChildren(
+            element(
+                "p",
+                text,
+                "admin-empty"
+            )
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * SELECT CONTROL
+     * ============================================================
+     */
+
+    function selectControl(values, current) {
+
+        const select =
+            document.createElement("select");
+
+        values.forEach(value => {
+
+            select.add(
+                new Option(value, value)
+            );
+
+        });
+
+        select.value =
+            values.includes(current)
+                ? current
+                : values[0];
+
+        return select;
+    }
+
+
+    /*
+     * ============================================================
+     * TABLE CELL
+     * ============================================================
+     */
+
+    function addCell(row, content, className) {
+
+        const cell =
+            document.createElement("td");
+
+        if (content instanceof Node) {
+
+            cell.appendChild(content);
+
+        } else {
+
+            cell.textContent =
+                content === undefined ||
+                content === null ||
+                content === ""
+                    ? "—"
+                    : String(content);
+        }
+
+        if (className) {
+            cell.className = className;
+        }
+
+        row.appendChild(cell);
+
+        return cell;
+    }
+
+
+    /*
+     * ============================================================
+     * ACTION BUTTON
+     * ============================================================
+     */
+
+    function addAction(label, handler) {
+
+        const button =
+            element(
+                "button",
+                label,
+                "admin-action"
+            );
+
+        button.type = "button";
+
+        button.addEventListener(
+            "click",
+            async () => {
+
+                button.disabled = true;
+
+                try {
+
+                    await handler();
+
+                    setMessage("Changes saved.");
+
+                    await loadDashboard();
+
+                } catch (error) {
+
+                    handleDashboardError(error);
+
+                } finally {
+
+                    button.disabled = false;
+                }
+            }
+        );
+
+        return button;
+    }
+
+
+    /*
+     * ============================================================
+     * STAT CARD
+     * ============================================================
+     */
+
+    function statCard(label, value) {
+
+        const card =
+            element(
+                "article",
+                null,
+                "admin-stat"
+            );
+
+        card.append(
+            element("span", label),
+            element("strong", value)
+        );
+
+        return card;
+    }
+
+
+    /*
+     * ============================================================
+     * RENDER STATISTICS
+     * ============================================================
+     */
+
+    function renderStats(targetId, entries) {
+
+        const target =
+            document.getElementById(targetId);
+
+        target.replaceChildren(
+            ...entries.map(
+                ([label, value]) =>
+                    statCard(label, value)
+            )
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * OVERVIEW
+     * ============================================================
+     */
+
+    function renderOverview() {
+
+        const stats =
+            dashboardData.statistics ||
+            dashboardData || {};
+
+        renderStats(
+            "overviewStats",
+            [
+                [
+                    "Bookings",
+                    stats.totalBookings ?? "—"
+                ],
+                [
+                    "Available rooms",
+                    stats.availableRooms ?? "—"
+                ],
+                [
+                    "Food orders",
+                    stats.foodOrders ?? "—"
+                ],
+                [
+                    "Pending service requests",
+                    stats.pendingRequests ?? "—"
+                ],
+                [
+                    "Event inquiries",
+                    stats.eventInquiries ?? "—"
+                ],
+                [
+                    "Registered guests",
+                    stats.registeredGuests ?? "—"
+                ],
+                [
+                    "Payments received",
+                    money(stats.revenueReceived)
+                ],
+                [
+                    "Outstanding balances",
+                    money(stats.outstandingBalance)
+                ]
+            ]
+        );
+
+        const container =
+            document.getElementById("recentActivity");
+
+        const records = [
+
+            ...(dashboardData.orders || []).map(
+                order => ({
+                    when: order.created_at,
+                    type: "Food order",
+                    guest: order.guest_name,
+                    room: order.room_number,
+                    status: order.order_status
+                })
+            ),
+
+            ...(dashboardData.requests || []).map(
+                request => ({
+                    when: request.created_at,
+                    type: request.service_type,
+                    guest: request.guest_name,
+                    room: request.room_number,
+                    status: request.request_status
+                })
+            )
+
+        ]
+        .sort(
+            (a, b) =>
+                new Date(b.when) -
+                new Date(a.when)
+        )
+        .slice(0, 8);
+
+        if (!records.length) {
+
+            return appendEmpty(
+                container,
+                "No food orders or service requests have been submitted yet."
+            );
+        }
+
+        container.replaceChildren(
+
+            makeTable(
+
+                [
+                    "Received",
+                    "Activity",
+                    "Guest",
+                    "Room",
+                    "Status"
+                ],
+
+                records.map(record => {
+
+                    const row =
+                        document.createElement("tr");
+
+                    addCell(
+                        row,
+                        record.when
+                            ? new Date(
+                                record.when
+                            ).toLocaleString()
+                            : "—"
+                    );
+
+                    addCell(
+                        row,
+                        record.type
+                    );
+
+                    addCell(
+                        row,
+                        record.guest
+                    );
+
+                    addCell(
+                        row,
+                        record.room
+                    );
+
+                    addCell(
+                        row,
+                        record.status
+                    );
+
+                    return row;
+                })
+            )
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * ROOMS
+     * ============================================================
+     */
+
+    function renderRooms() {
+
+        const container =
+            document.getElementById("roomsTable");
+
+        const rooms =
+            dashboardData.rooms || [];
+
+        if (!rooms.length) {
+
+            return appendEmpty(
+                container,
+                "No rooms are listed."
+            );
+        }
+
+        container.replaceChildren(
+
+            makeTable(
+
+                [
+                    "Room",
+                    "Type",
+                    "Nightly rate",
+                    "Status",
+                    "Action"
+                ],
+
+                rooms.map(room => {
+
+                    const row =
+                        document.createElement("tr");
+
+                    addCell(
+                        row,
+                        room.room_number
+                    );
+
+
+                    const type =
+                        document.createElement("td");
+
+                    const roomTypes = [
+                        ...new Set(
+                            [
+                                "Single",
+                                "Twin",
+                                "Triple",
+                                "Family",
+                                "Suite",
+                                "Deluxe",
+                                room.room_type
+                            ]
+                            .filter(Boolean)
+                        )
+                    ];
+
+                    type.appendChild(
+                        selectControl(
+                            roomTypes,
+                            room.room_type
+                        )
+                    );
+
+                    row.appendChild(type);
+
+
+                    const priceCell =
+                        document.createElement("td");
+
+                    const price =
+                        document.createElement("input");
+
+                    price.type = "number";
+                    price.min = "0";
+                    price.step = "0.01";
+                    price.value =
+                        room.price_per_night;
+
+                    priceCell.appendChild(price);
+
+                    row.appendChild(priceCell);
+
+
+                    const status =
+                        document.createElement("td");
+
+                    const statuses = [
+                        ...new Set(
+                            [
+                                "Available",
+                                "Occupied",
+                                "Maintenance",
+                                room.status
+                            ]
+                            .filter(Boolean)
+                        )
+                    ];
+
+                    status.appendChild(
+                        selectControl(
+                            statuses,
+                            room.status
+                        )
+                    );
+
+                    row.appendChild(status);
+
+
+                    addCell(
+                        row,
+
+                        addAction(
+                            "Save",
+                            async () => {
+
+                                await api(
+                                    `/api/rooms/${encodeURIComponent(
+                                        room.room_id
+                                    )}`,
+                                    {
+                                        method: "PUT",
+
+                                        body:
+                                            JSON.stringify({
+                                                room_type:
+                                                    type
+                                                        .querySelector(
+                                                            "select"
+                                                        )
+                                                        .value,
+
+                                                price_per_night:
+                                                    price.value,
+
+                                                status:
+                                                    status
+                                                        .querySelector(
+                                                            "select"
+                                                        )
+                                                        .value
+                                            })
+                                    }
+                                );
+                            }
+                        )
+                    );
+
+                    return row;
+                })
+            )
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * GUESTS
+     * ============================================================
+     */
+
+    function renderGuests() {
+
+        const guests =
+            dashboardData.guests || [];
+
+        const container =
+            document.getElementById("guestsTable");
+
+        if (!guests.length) {
+
+            return appendEmpty(
+                container,
+                "No guest records are available."
+            );
+        }
+
+        container.replaceChildren(
+
+            makeTable(
+
+                [
+                    "Name",
+                    "Email",
+                    "Phone"
+                ],
+
+                guests.map(guest => {
+
+                    const row =
+                        document.createElement("tr");
+
+                    addCell(
+                        row,
+                        guest.full_name
+                    );
+
+                    addCell(
+                        row,
+                        guest.email
+                    );
+
+                    addCell(
+                        row,
+                        guest.phone
+                    );
+
+                    return row;
+                })
+            )
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * BOOKINGS
+     * ============================================================
+     */
+
+    function renderBookings() {
+
+        const bookings =
+            dashboardData.bookings || [];
+
+        const container =
+            document.getElementById(
+                "bookingsTable"
+            );
+
+        if (!bookings.length) {
+
+            return appendEmpty(
+                container,
+                "No bookings are available."
+            );
+        }
+
+        container.replaceChildren(
+
+            makeTable(
+
+                [
+                    "Guest",
+                    "Room",
+                    "Stay",
+                    "Guests",
+                    "Total",
+                    "Payment",
+                    "Booking status",
+                    "Actions"
+                ],
+
+                bookings.map(booking => {
+
+                    const row =
+                        document.createElement("tr");
+
+
+                    addCell(
+                        row,
+                        `${booking.full_name || "Guest"}${
+                            booking.email
+                                ? "\n" + booking.email
+                                : ""
+                        }`
+                    );
+
+
+                    addCell(
+                        row,
+                        booking.room_number
+                    );
+
+
+                    addCell(
+                        row,
+                        `${booking.check_in_date || "—"} to ${
+                            booking.check_out_date || "—"
+                        }`
+                    );
+
+
+                    addCell(
+                        row,
+                        booking.number_of_guests
+                    );
+
+
+                    addCell(
+                        row,
+                        money(
+                            booking.total_amount
+                        )
+                    );
+
+
+                    addCell(
+                        row,
+                        `${booking.payment_status || "Pending"}\nDue: ${
+                            money(
+                                booking.balance_due
+                            )
+                        }`
+                    );
+
+
+                    const statusCell =
+                        document.createElement("td");
+
+                    const status =
+                        selectControl(
+                            [
+                                "Booked",
+                                "Checked In",
+                                "Checked Out",
+                                "Cancelled"
+                            ],
+                            booking.booking_status
+                        );
+
+                    statusCell.appendChild(status);
+
+                    row.appendChild(statusCell);
+
+
+                    const actions =
+                        document.createElement("td");
+
+
+                    actions.append(
+
+                        addAction(
+                            "Update",
+                            async () => {
+
+                                await api(
+                                    `/api/bookings/${encodeURIComponent(
+                                        booking.booking_id
+                                    )}/status`,
+                                    {
+                                        method: "PUT",
+
+                                        body:
+                                            JSON.stringify({
+                                                booking_status:
+                                                    status.value
+                                            })
+                                    }
+                                );
+                            }
+                        ),
+
+                        document.createTextNode(" ")
+                    );
+
+
+                    if (
+                        booking.payment_method === "Cash" &&
+                        !String(
+                            booking.payment_status || ""
+                        ).startsWith("Paid")
+                    ) {
+
+                        actions.append(
+
+                            addAction(
+                                "Confirm cash",
+                                async () => {
+
+                                    await api(
+                                        `/api/payments/${encodeURIComponent(
+                                            booking.booking_id
+                                        )}/confirm-cash`,
+                                        {
+                                            method: "POST",
+                                            body:
+                                                JSON.stringify({})
+                                        }
+                                    );
+                                }
+                            ),
+
+                            document.createTextNode(" ")
+                        );
+                    }
+
+
+                    actions.append(
+
+                        addAction(
+                            "Receipt",
+                            async () =>
+                                printReceipt(booking)
+                        )
+                    );
+
+
+                    row.appendChild(actions);
+
+                    return row;
+                })
+            )
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * RESTAURANT ORDERS
+     * ============================================================
+     */
+
+    function renderOrders() {
+
+        const orders =
+            dashboardData.orders || [];
+
+        const container =
+            document.getElementById(
+                "ordersTable"
+            );
+
+        if (!orders.length) {
+
+            return appendEmpty(
+                container,
+                "No restaurant or dining orders have been received."
+            );
+        }
+
+        container.replaceChildren(
+
+            makeTable(
+
+                [
+                    "Order",
+                    "Guest / Room",
+                    "Items",
+                    "Instructions",
+                    "Total",
+                    "Assigned staff",
+                    "Order status",
+                    "Payment",
+                    "Actions"
+                ],
+
+                orders.map(order => {
+
+                    const row =
+                        document.createElement("tr");
+
+
+                    addCell(
+                        row,
+                        `#${order.order_id}\n${
+                            order.created_at
+                                ? new Date(
+                                    order.created_at
+                                ).toLocaleString()
+                                : ""
+                        }`
+                    );
+
+
+                    addCell(
+                        row,
+                        `${order.guest_name}\nRoom ${
+                            order.room_number || "—"
+                        }`
+                    );
+
+
+                    addCell(
+                        row,
+                        order.order_items,
+                        "admin-wide-cell"
+                    );
+
+
+                    addCell(
+                        row,
+                        order.special_instructions,
+                        "admin-wide-cell"
+                    );
+
+
+                    addCell(
+                        row,
+                        money(
+                            order.estimated_total
+                        )
+                    );
+
+
+                    const staffCell =
+                        document.createElement("td");
+
+                    const staff =
+                        document.createElement("input");
+
+                    staff.value =
+                        order.assigned_staff || "";
+
+                    staff.placeholder =
+                        "Assign staff";
+
+                    staffCell.appendChild(staff);
+
+                    row.appendChild(staffCell);
+
+
+                    const statusCell =
+                        document.createElement("td");
+
+                    const status =
+                        selectControl(
+                            [
+                                "Pending",
+                                "Preparing",
+                                "Ready",
+                                "Delivered",
+                                "Cancelled"
+                            ],
+                            order.order_status
+                        );
+
+                    statusCell.appendChild(status);
+
+                    row.appendChild(statusCell);
+
+
+                    const paymentCell =
+                        document.createElement("td");
+
+                    const payment =
+                        selectControl(
+                            [
+                                "Pending",
+                                "Paid"
+                            ],
+                            order.payment_status ||
+                                "Pending"
+                        );
+
+                    paymentCell.appendChild(payment);
+
+                    row.appendChild(paymentCell);
+
+
+                    const actions =
+                        document.createElement("td");
+
+
+                    actions.append(
+
+                        addAction(
+                            "Save",
+                            async () => {
+
+                                await api(
+                                    `/api/admin/food-orders/${encodeURIComponent(
+                                        order.order_id
+                                    )}`,
+                                    {
+                                        method: "PUT",
+
+                                        body:
+                                            JSON.stringify({
+                                                order_status:
+                                                    status.value,
+
+                                                assigned_staff:
+                                                    staff.value,
+
+                                                payment_status:
+                                                    payment.value
+                                            })
+                                    }
+                                );
+                            }
+                        ),
+
+                        document.createTextNode(" "),
+
+                        addAction(
+                            "Receipt",
+                            async () =>
+                                printFoodReceipt(order)
+                        )
+                    );
+
+
+                    row.appendChild(actions);
+
+                    return row;
+                })
+            )
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * SERVICE REQUESTS / EVENTS
+     * ============================================================
+     */
+
+    function renderRequests(
+        targetId,
+        requests
+    ) {
+
+        const container =
+            document.getElementById(targetId);
+
+        if (!requests.length) {
+
+            return appendEmpty(
+                container,
+                "No guest service requests have been received."
+            );
+        }
+
+        container.replaceChildren(
+
+            makeTable(
+
+                [
+                    "Request",
+                    "Guest / Room",
+                    "Details",
+                    "Preferred time",
+                    "Assigned staff",
+                    "Status",
+                    "Action"
+                ],
+
+                requests.map(request => {
+
+                    const row =
+                        document.createElement("tr");
+
+
+                    addCell(
+                        row,
+                        `${request.service_type}\n${
+                            request.created_at
+                                ? new Date(
+                                    request.created_at
+                                ).toLocaleString()
+                                : ""
+                        }`
+                    );
+
+
+                    addCell(
+                        row,
+                        `${request.guest_name}\nRoom ${
+                            request.room_number || "—"
+                        }`
+                    );
+
+
+                    addCell(
+                        row,
+                        request.request_details,
+                        "admin-wide-cell"
+                    );
+
+
+                    addCell(
+                        row,
+                        request.preferred_time
+                    );
+
+
+                    const staffCell =
+                        document.createElement("td");
+
+                    const staff =
+                        document.createElement("input");
+
+                    staff.value =
+                        request.assigned_staff || "";
+
+                    staff.placeholder =
+                        "Assign staff";
+
+                    staffCell.appendChild(staff);
+
+                    row.appendChild(staffCell);
+
+
+                    const statusCell =
+                        document.createElement("td");
+
+                    const status =
+                        selectControl(
+                            [
+                                "Pending",
+                                "Assigned",
+                                "In Progress",
+                                "Completed",
+                                "Cancelled"
+                            ],
+                            request.request_status
+                        );
+
+                    statusCell.appendChild(status);
+
+                    row.appendChild(statusCell);
+
+
+                    addCell(
+                        row,
+
+                        addAction(
+                            "Save",
+                            async () => {
+
+                                await api(
+                                    `/api/admin/service-requests/${encodeURIComponent(
+                                        request.request_id
+                                    )}`,
+                                    {
+                                        method: "PUT",
+
+                                        body:
+                                            JSON.stringify({
+                                                request_status:
+                                                    status.value,
+
+                                                assigned_staff:
+                                                    staff.value
+                                            })
+                                    }
+                                );
+                            }
+                        )
+                    );
+
+
+                    return row;
+                })
+            )
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * STAFF ASSIGNMENTS
+     * ============================================================
+     */
+
+    function renderStaffAssignments() {
+
+        const tasks = [
+
+            ...(dashboardData.orders || [])
+                .map(order => ({
+                    type: "Dining order",
+                    guest: order.guest_name,
+                    room: order.room_number,
+                    staff: order.assigned_staff,
+                    status: order.order_status
+                })),
+
+            ...(dashboardData.requests || [])
+                .map(request => ({
+                    type: request.service_type,
+                    guest: request.guest_name,
+                    room: request.room_number,
+                    staff: request.assigned_staff,
+                    status: request.request_status
+                }))
+
+        ];
+
+        const container =
+            document.getElementById(
+                "staffTable"
+            );
+
+        if (!tasks.length) {
+
+            return appendEmpty(
+                container,
+                "No service tasks are waiting for staff assignment."
+            );
+        }
+
+        container.replaceChildren(
+
+            makeTable(
+
+                [
+                    "Task",
+                    "Guest",
+                    "Room",
+                    "Assigned staff",
+                    "Status"
+                ],
+
+                tasks.map(task => {
+
+                    const row =
+                        document.createElement("tr");
+
+                    addCell(
+                        row,
+                        task.type
+                    );
+
+                    addCell(
+                        row,
+                        task.guest
+                    );
+
+                    addCell(
+                        row,
+                        task.room
+                    );
+
+                    addCell(
+                        row,
+                        task.staff || "Unassigned"
+                    );
+
+                    addCell(
+                        row,
+                        task.status
+                    );
+
+                    return row;
+                })
+            )
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * HOTEL SETTINGS
+     * ============================================================
+     */
+
+    function renderHotelSettings(settings) {
+
+        const form =
+            document.getElementById(
+                "hotelSettingsForm"
+            );
+
+        Object.entries(
+            settings || {}
+        ).forEach(
+            ([name, value]) => {
+
+                if (form.elements[name]) {
+
+                    form.elements[name].value =
+                        value || "";
+                }
+            }
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * PAYMENT REPORT
+     * ============================================================
+     */
+
+    function renderPayments() {
+
+        const bookings =
+            dashboardData.bookings || [];
+
+        const stats =
+            dashboardData.statistics ||
+            dashboardData || {};
+
+
+        renderStats(
+            "paymentStats",
+            [
+                [
+                    "Payments received",
+                    money(
+                        stats.revenueReceived
+                    )
+                ],
+                [
+                    "Outstanding balances",
+                    money(
+                        stats.outstandingBalance
+                    )
+                ],
+                [
+                    "Booking records",
+                    bookings.length
+                ]
+            ]
+        );
+
+
+        const container =
+            document.getElementById(
+                "paymentsTable"
+            );
+
+
+        const rows =
+            bookings.filter(
+                booking =>
+                    booking.total_amount !== null ||
+                    booking.payment_status
+            );
+
+
+        if (!rows.length) {
+
+            return appendEmpty(
+                container,
+                "No booking payment records are available."
+            );
+        }
+
+
+        container.replaceChildren(
+
+            makeTable(
+
+                [
+                    "Booking",
+                    "Guest",
+                    "Room",
+                    "Total",
+                    "Received",
+                    "Balance due",
+                    "Payment status"
+                ],
+
+                rows.map(booking => {
+
+                    const row =
+                        document.createElement("tr");
+
+                    addCell(
+                        row,
+                        `#${booking.booking_id}`
+                    );
+
+                    addCell(
+                        row,
+                        booking.full_name
+                    );
+
+                    addCell(
+                        row,
+                        booking.room_number
+                    );
+
+                    addCell(
+                        row,
+                        money(
+                            booking.total_amount
+                        )
+                    );
+
+                    addCell(
+                        row,
+                        money(
+                            booking.amount_received
+                        )
+                    );
+
+                    addCell(
+                        row,
+                        money(
+                            booking.balance_due
+                        )
+                    );
+
+                    addCell(
+                        row,
+                        booking.payment_status ||
+                            "Pending"
+                    );
+
+                    return row;
+                })
+            )
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * PRINT BOOKING RECEIPT
+     * ============================================================
+     */
+
+    function printReceipt(booking) {
+
+        const receipt =
+            window.open(
+                "",
+                "_blank",
+                "width=720,height=700"
+            );
+
+        if (!receipt) {
+
+            throw new Error(
+                "Please allow pop-ups to print a receipt."
+            );
+        }
+
+
+        const doc =
+            receipt.document;
+
+        doc.title =
+            `Booking receipt #${booking.booking_id}`;
+
+
+        const style =
+            doc.createElement("style");
+
+        style.textContent =
+            "body{font:16px Arial,sans-serif;max-width:700px;margin:40px auto;color:#172b3a}" +
+            "h1{color:#08233c}" +
+            "p{padding:9px 0;border-bottom:1px solid #ddd}" +
+            ".note{font-size:13px;color:#555}";
+
+        doc.head.appendChild(style);
+
+
+        doc.body.appendChild(
+            element(
+                "h1",
+                "Hotel booking receipt"
+            )
+        );
+
+
+        [
+            [
+                "Booking",
+                `#${booking.booking_id}`
+            ],
+            [
+                "Guest",
+                booking.full_name
+            ],
+            [
+                "Room",
+                booking.room_number
+            ],
+            [
+                "Check-in",
+                booking.check_in_date
+            ],
+            [
+                "Check-out",
+                booking.check_out_date
+            ],
+            [
+                "Total",
+                money(
+                    booking.total_amount
+                )
+            ],
+            [
+                "Paid",
+                money(
+                    booking.amount_received
+                )
+            ],
+            [
+                "Balance due",
+                money(
+                    booking.balance_due
+                )
+            ],
+            [
+                "Payment status",
+                booking.payment_status ||
+                    "Pending"
+            ]
+        ].forEach(
+            ([label, value]) => {
+
+                const line =
+                    element("p");
+
+                line.append(
+                    element(
+                        "strong",
+                        `${label}: `
+                    ),
+
+                    doc.createTextNode(
+                        value === undefined ||
+                        value === null
+                            ? "—"
+                            : String(value)
+                    )
+                );
+
+                doc.body.appendChild(line);
+            }
+        );
+
+
+        doc.body.appendChild(
+
+            element(
+                "p",
+                "This receipt summarizes the booking record and is not proof of payment.",
+                "note"
+            )
+        );
+
+
+        receipt.focus();
+        receipt.print();
+    }
+
+
+    /*
+     * ============================================================
+     * PRINT FOOD RECEIPT
+     * ============================================================
+     */
+
+    function printFoodReceipt(order) {
+
+        const receipt =
+            window.open(
+                "",
+                "_blank",
+                "width=720,height=700"
+            );
+
+        if (!receipt) {
+
+            throw new Error(
+                "Please allow pop-ups to print a receipt."
+            );
+        }
+
+
+        const doc =
+            receipt.document;
+
+        doc.title =
+            `Dining order receipt #${order.order_id}`;
+
+
+        const style =
+            doc.createElement("style");
+
+        style.textContent =
+            "body{font:16px Arial,sans-serif;max-width:700px;margin:40px auto;color:#172b3a}" +
+            "h1{color:#08233c}" +
+            "p{padding:9px 0;border-bottom:1px solid #ddd}" +
+            ".note{font-size:13px;color:#555}";
+
+        doc.head.appendChild(style);
+
+
+        doc.body.appendChild(
+            element(
+                "h1",
+                "Hotel dining order"
+            )
+        );
+
+
+        [
+            [
+                "Order",
+                `#${order.order_id}`
+            ],
+            [
+                "Guest",
+                order.guest_name
+            ],
+            [
+                "Room",
+                order.room_number
+            ],
+            [
+                "Items",
+                order.order_items
+            ],
+            [
+                "Special instructions",
+                order.special_instructions
+            ],
+            [
+                "Total",
+                money(
+                    order.estimated_total
+                )
+            ],
+            [
+                "Order status",
+                order.order_status
+            ],
+            [
+                "Payment status",
+                order.payment_status ||
+                    "Pending"
+            ]
+        ].forEach(
+            ([label, value]) => {
+
+                const line =
+                    element("p");
+
+                line.append(
+                    element(
+                        "strong",
+                        `${label}: `
+                    ),
+
+                    doc.createTextNode(
+                        value === undefined ||
+                        value === null
+                            ? "—"
+                            : String(value)
+                    )
+                );
+
+                doc.body.appendChild(line);
+            }
+        );
+
+
+        doc.body.appendChild(
+
+            element(
+                "p",
+                "This receipt summarizes the order record and is not proof of payment.",
+                "note"
+            )
+        );
+
+
+        receipt.focus();
+        receipt.print();
+    }
+
+
+    /*
+     * ============================================================
+     * ERROR HANDLER
+     * ============================================================
+     */
+
+    function handleDashboardError(error) {
+
+        console.error(
+            "Dashboard error:",
+            error
+        );
+
+
+        if (
+            error.status === 401 ||
+            error.status === 403
+        ) {
+
+            if (!sessionExpired) {
+
+                sessionExpired = true;
+
+                window.location.replace(
+                    "admin-login.html"
+                );
+            }
+
+            return;
+        }
+
+
+        setMessage(
+            error.message ||
+            "An unexpected dashboard error occurred.",
+            true
+        );
+    }
+
+
+    /*
+     * ============================================================
+     * LOAD COMPLETE DASHBOARD
+     * ============================================================
+     */
+
+    async function loadDashboard() {
+
+        setMessage(
+            "Loading hotel records..."
+        );
+
+
+        try {
+
+            const [
+                overview,
+                rooms,
+                guests,
+                bookings,
+                activity,
+                settings
+            ] = await Promise.all(
+
+                [
+
+                    /*
+                     * Administrator dashboard summary
+                     */
+                    api(
+                        "/api/admin/dashboard"
+                    ),
+
+                    /*
+                     * Rooms
+                     */
+                    api(
+                        "/api/admin/rooms"
+                    ),
+
+                    /*
+                     * Guests
+                     */
+                    api(
+                        "/api/admin/guests"
+                    ),
+
+                    /*
+                     * Bookings
+                     */
+                    api(
+                        "/api/admin/bookings"
+                    ),
+
+                    /*
+                     * Service requests
+                     * and restaurant orders
+                     */
+                    api(
+                        "/api/admin/service-requests"
+                    ),
+
+                    /*
+                     * Hotel contact information
+                     */
+                    api(
+                        "/api/contact-info"
+                    )
+
+                ]
+            );
+
+
+            dashboardData = {
+
+                ...overview,
+
+                /*
+                 * The current backend returns dashboard statistics
+                 * as top-level fields. Keep a normalized statistics
+                 * object so every dashboard section can use the same
+                 * structure.
+                 */
+                statistics:
+                    overview.statistics ||
+                    overview || {},
+
+                rooms:
+                    rooms.rooms || [],
+
+                guests:
+                    guests.guests || [],
+
+                bookings:
+                    bookings.bookings || [],
+
+                requests:
+                    activity.requests || [],
+
+                orders:
+                    activity.orders || [],
+
+                settings:
+                    settings.contact || {}
+            };
+
+
+            /*
+             * Render all dashboard modules.
+             */
+
+            renderOverview();
+
+            renderRooms();
+
+            renderGuests();
+
+            renderBookings();
+
+            renderOrders();
+
+
+            renderRequests(
+                "requestsTable",
+                dashboardData.requests
+            );
+
+
+            renderRequests(
+                "eventsTable",
+
+                dashboardData.requests.filter(
+                    request =>
+                        /event/i.test(
+                            request.service_type || ""
+                        )
+                )
+            );
+
+
+            renderStaffAssignments();
+
+            renderPayments();
+
+            renderHotelSettings(
+                dashboardData.settings
+            );
+
+
+            document.getElementById(
+                "welcomeMessage"
+            ).textContent =
+                "Manage rooms, bookings, dining and guest requests in one place.";
+
+
+            setMessage("");
+
+        } catch (error) {
+
+            handleDashboardError(error);
+        }
+    }
+
+
+    /*
+     * ============================================================
+     * DASHBOARD NAVIGATION
+     * ============================================================
+     */
+
+    document
+        .querySelectorAll(".admin-nav button")
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    document
+                        .querySelectorAll(
+                            ".admin-nav button"
+                        )
+                        .forEach(item => {
+
+                            item.removeAttribute(
+                                "aria-current"
+                            );
+
+                        });
+
+
+                    button.setAttribute(
+                        "aria-current",
+                        "page"
+                    );
+
+
+                    document
+                        .querySelectorAll(
+                            ".admin-section"
+                        )
+                        .forEach(section => {
+
+                            section.hidden =
+                                section.id !==
+                                `section-${button.dataset.section}`;
+
+                        });
+
+
+                    document.getElementById(
+                        "pageTitle"
+                    ).textContent =
+                        pageTitles[
+                            button.dataset.section
+                        ];
+                }
+            );
+
+        });
+
+
+    /*
+     * ============================================================
+     * ADD ROOM
+     * ============================================================
+     */
+
+    document
+        .getElementById("addRoomForm")
+        .addEventListener(
+            "submit",
+            async event => {
+
+                event.preventDefault();
+
+
+                const form =
+                    event.currentTarget;
+
+                const data =
+                    Object.fromEntries(
+                        new FormData(form)
+                    );
+
+
+                try {
+
+                    await api(
+                        "/api/rooms",
+                        {
+                            method: "POST",
+
+                            body:
+                                JSON.stringify(data)
+                        }
+                    );
+
+
+                    form.reset();
+
+                    setMessage(
+                        "Room added."
+                    );
+
+                    await loadDashboard();
+
+                } catch (error) {
+
+                    handleDashboardError(error);
+                }
+            }
+        );
+
+
+    /*
+     * ============================================================
+     * HOTEL SETTINGS
+     * ============================================================
+     */
+
+    document
+        .getElementById("hotelSettingsForm")
+        .addEventListener(
+            "submit",
+            async event => {
+
+                event.preventDefault();
+
+
+                const data =
+                    Object.fromEntries(
+                        new FormData(
+                            event.currentTarget
+                        )
+                    );
+
+
+                try {
+
+                    const result =
+                        await api(
+                            "/api/contact-info",
+                            {
+                                method: "PUT",
+
+                                body:
+                                    JSON.stringify(data)
+                            }
+                        );
+
+
+                    setMessage(
+                        result.message ||
+                        "Hotel information updated."
+                    );
+
+
+                    await loadDashboard();
+
+                } catch (error) {
+
+                    handleDashboardError(error);
+                }
+            }
+        );
+
+
+    /*
+     * ============================================================
+     * ADMINISTRATOR LOGOUT
+     * ============================================================
+     */
+
+    document
+        .getElementById("logoutButton")
+        .addEventListener(
+            "click",
+            async () => {
+
+                const button =
+                    document.getElementById(
+                        "logoutButton"
+                    );
+
+                button.disabled = true;
+
+
+                try {
+
+                    await api(
+                        "/api/admin/logout",
+                        {
+                            method: "POST"
+                        }
+                    );
+
+
+                    window.location.replace(
+                        "admin-login.html"
+                    );
+
+                } catch (error) {
+
+                    handleDashboardError(error);
+
+                } finally {
+
+                    button.disabled = false;
+                }
+            }
+        );
+
+
+    /*
+     * ============================================================
+     * PRINT REPORT
+     * ============================================================
+     */
+
+    document
+        .getElementById("printReportButton")
+        .addEventListener(
+            "click",
+            () => window.print()
+        );
+
+
+    /*
+     * ============================================================
+     * CHECK ADMINISTRATOR SESSION
+     * ============================================================
+     */
+
+    async function initializeDashboard() {
+
+        try {
+
+            setMessage(
+                "Verifying administrator session..."
+            );
+
+
+            /*
+             * This route must exist in backend/server.js:
+             *
+             * GET /api/admin/me
+             */
+
+            await api(
+                "/api/admin/me"
+            );
+
+
+            setMessage("");
+
+
+            await loadDashboard();
+
+        } catch (error) {
+
+            console.error(
+                "Administrator session verification failed:",
+                error
+            );
+
+
+            if (
+                error.status === 401 ||
+                error.status === 403
+            ) {
+
+                window.location.replace(
+                    "admin-login.html"
+                );
+
+                return;
+            }
+
+
+            setMessage(
+                "Unable to verify your administrator session. " +
+                error.message,
+                true
+            );
+        }
+    }
+
+
+    /*
+     * ============================================================
+     * START DASHBOARD
+     * ============================================================
+     */
+
+    initializeDashboard();
+
+</script>
+
+</body>
+</html>

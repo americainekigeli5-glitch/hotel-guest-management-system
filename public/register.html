@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Hotel Guest Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* REGISTER PAGE */
+
+        .form-section {
+            min-height: calc(100vh - 90px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #eef4fa, #f8fafc);
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            padding: 38px 42px;
+            border-radius: 18px;
+            box-shadow: 0 18px 45px rgba(8, 35, 60, 0.12);
+            box-sizing: border-box;
+        }
+
+        .form-container h1 {
+            margin: 0 0 10px;
+            text-align: center;
+            color: #08233c;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .form-container > p:first-of-type {
+            text-align: center;
+            color: #66788a;
+            margin: 0 0 28px;
+            line-height: 1.5;
+        }
+
+        #registerForm {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        #registerForm label {
+            display: block;
+            margin-top: 8px;
+            color: #183b56;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        #registerForm input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            margin-bottom: 6px;
+            border: 1px solid #d4dee8;
+            border-radius: 9px;
+            background: #fdfefe;
+            color: #172b3d;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        #registerForm input:focus {
+            border-color: #0f467c;
+            box-shadow: 0 0 0 3px rgba(15, 70, 124, 0.10);
+            background: #ffffff;
+        }
+
+        #registerForm input::placeholder {
+            color: #9aa8b5;
+        }
+
+        /* PASSWORD FIELD */
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            padding-right: 55px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #0f467c;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 8px;
+            width: auto;
+            margin: 0;
+        }
+
+        .toggle-password:hover {
+            color: #08233c;
+        }
+
+        /* PASSWORD STRENGTH */
+
+        #passwordStrength {
+            font-size: 0.82rem;
+            margin: -2px 0 5px;
+            color: #66788a;
+            font-weight: 600;
+        }
+
+        #passwordStrength.weak {
+            color: #c72626;
+        }
+
+        #passwordStrength.medium {
+            color: #b7791f;
+        }
+
+        #passwordStrength.strong {
+            color: #167b3f;
+        }
+
+        #passwordMatch {
+            font-size: 0.82rem;
+            margin: -2px 0 5px;
+            font-weight: 600;
+        }
+
+        #registerButton {
+            width: 100%;
+            margin-top: 16px;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 9px;
+            background: #08233c;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        #registerButton:hover {
+            background: #0d2f52;
+            transform: translateY(-1px);
+        }
+
+        #registerButton:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #message {
+            min-height: 22px;
+            margin: 10px 0 0;
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .form-container > p:last-child {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e4e9ef;
+            text-align: center;
+            color: #66788a;
+        }
+
+        #loginLink {
+            color: #0f467c;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        #loginLink:hover {
+            text-decoration: underline;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            .form-section {
+                padding: 30px 15px;
+                align-items: flex-start;
+            }
+
+            .form-container {
+                padding: 30px 22px;
+                border-radius: 14px;
+            }
+
+            .form-container h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="index.html">
+        HOTEL GUEST
+        <strong>MANAGEMENT SYSTEM</strong>
+        <small>Comfort. Care. Easy Booking.</small>
+    </a>
+
+    <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="services.html">Services</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="form-section">
+
+        <div class="form-container">
+
+            <h1>Create Your Account</h1>
+
+            <p>
+                Register before making your room reservation.
+            </p>
+
+            <form id="registerForm">
+
+                <label for="full_name">Full Name</label>
+
+                <input
+                    type="text"
+                    id="full_name"
+                    maxlength="100"
+                    autocomplete="name"
+                    required
+                    placeholder="Enter your full name"
+                >
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    maxlength="100"
+                    autocomplete="email"
+                    required
+                    placeholder="Enter your email"
+                >
+
+                <label for="phone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    maxlength="20"
+                    autocomplete="tel"
+                    required
+                    placeholder="Enter your phone number"
+                >
+
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        required
+                        minlength="8"
+                        maxlength="72"
+                        autocomplete="new-password"
+                        placeholder="Create a password"
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="password"
+                        aria-label="Show password"
+                        aria-pressed="false"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+                <p id="passwordStrength" aria-live="polite">
+                    Password must contain at least 8 characters.
+                </p>
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        required
+                        minlength="8"
+                        maxlength="72"
+                        autocomplete="new-password"
+                        placeholder="Confirm your password"
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        data-target="confirmPassword"
+                        aria-label="Show confirm password"
+                        aria-pressed="false"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+                <p id="passwordMatch" aria-live="polite"></p>
+
+                <button
+                    type="submit"
+                    id="registerButton"
+                >
+                    Create Account
+                </button>
+
+                <p
+                    id="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <p>
+                Already have an account?
+
+                <a
+                    id="loginLink"
+                    href="login.html"
+                >
+                    Login here
+                </a>
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+/* =========================================
+   BACKEND CONNECTION
+   ========================================= */
+
+const API_HOST = window.location.hostname || "localhost";
+const API_URL = `http://${API_HOST}:3000`;
+
+
+/* =========================================
+   PRESERVE SELECTED ROOM
+   ========================================= */
+
+const requestedRoomId =
+    new URLSearchParams(window.location.search)
+        .get("room_id");
+
+const loginUrl =
+    /^\d+$/.test(requestedRoomId || "")
+        ? `login.html?room_id=${encodeURIComponent(requestedRoomId)}`
+        : "login.html";
+
+document.getElementById("loginLink").href = loginUrl;
+
+
+/* =========================================
+   SHOW / HIDE PASSWORD
+   ========================================= */
+
+document.querySelectorAll(".toggle-password").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const targetId = this.dataset.target;
+        const passwordInput = document.getElementById(targetId);
+
+        const isHidden = passwordInput.type === "password";
+
+        passwordInput.type = isHidden ? "text" : "password";
+
+        this.textContent = isHidden ? "Hide" : "Show";
+
+        this.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password"
+        );
+
+        this.setAttribute(
+            "aria-pressed",
+            String(isHidden)
+        );
+
+    });
+
+});
+
+
+/* =========================================
+   PASSWORD STRENGTH
+   ========================================= */
+
+const passwordInput = document.getElementById("password");
+const confirmPasswordInput = document.getElementById("confirmPassword");
+
+const passwordStrength = document.getElementById("passwordStrength");
+const passwordMatch = document.getElementById("passwordMatch");
+
+function checkPasswordStrength() {
+
+    const password = passwordInput.value;
+
+    passwordStrength.className = "";
+
+    if (!password) {
+
+        passwordStrength.textContent =
+            "Password must contain at least 8 characters.";
+
+        return;
+
+    }
+
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[a-z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    if (score <= 2) {
+
+        passwordStrength.textContent = "Password strength: Weak";
+        passwordStrength.className = "weak";
+
+    } else if (score <= 3) {
+
+        passwordStrength.textContent = "Password strength: Medium";
+        passwordStrength.className = "medium";
+
+    } else {
+
+        passwordStrength.textContent = "Password strength: Strong";
+        passwordStrength.className = "strong";
+
+    }
+
+}
+
+passwordInput.addEventListener("input", checkPasswordStrength);
+
+
+/* =========================================
+   CONFIRM PASSWORD CHECK
+   ========================================= */
+
+function checkPasswordMatch() {
+
+    if (!confirmPasswordInput.value) {
+
+        passwordMatch.textContent = "";
+        passwordMatch.style.color = "";
+
+        return true;
+
+    }
+
+    if (passwordInput.value === confirmPasswordInput.value) {
+
+        passwordMatch.textContent = "Passwords match.";
+        passwordMatch.style.color = "#167b3f";
+
+        return true;
+
+    }
+
+    passwordMatch.textContent = "Passwords do not match.";
+    passwordMatch.style.color = "#c72626";
+
+    return false;
+
+}
+
+confirmPasswordInput.addEventListener("input", checkPasswordMatch);
+passwordInput.addEventListener("input", checkPasswordMatch);
+
+
+/* =========================================
+   REGISTRATION FORM
+   ========================================= */
+
+document.getElementById("registerForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const full_name =
+            document.getElementById("full_name").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim().toLowerCase();
+
+        const phone =
+            document.getElementById("phone").value.trim();
+
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+
+        const message = document.getElementById("message");
+        const button = document.getElementById("registerButton");
+
+        message.textContent = "";
+        message.style.color = "#c72626";
+
+        /* CHECK REQUIRED INFORMATION */
+
+        if (!full_name || !email || !phone || !password || !confirmPassword) {
+
+            message.textContent = "Please complete all registration fields.";
+            return;
+
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+            message.textContent = "Please enter a valid email address.";
+            return;
+
+        }
+
+        if (password.length < 8) {
+
+            message.textContent = "Password must contain at least 8 characters.";
+            return;
+
+        }
+
+        if (new TextEncoder().encode(password).length > 72) {
+
+            message.textContent = "Password is too long. Please use a shorter password.";
+            return;
+
+        }
+
+        if (password !== confirmPassword) {
+
+            message.textContent = "Passwords do not match.";
+            return;
+
+        }
+
+        button.disabled = true;
+        button.textContent = "Creating Account...";
+
+        try {
+
+            console.log(
+                "Sending registration request to:",
+                `${API_URL}/api/auth/register`
+            );
+
+            const response = await fetch(
+                `${API_URL}/api/auth/register`,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        full_name,
+                        email,
+                        phone,
+                        password,
+                        confirmPassword
+                    })
+                }
+            );
+
+            const responseText = await response.text();
+
+            console.log("Registration status:", response.status);
+            console.log("Registration response:", responseText);
+
+            let result = {};
+
+            if (responseText.trim()) {
+
+                try {
+
+                    result = JSON.parse(responseText);
+
+                } catch (error) {
+
+                    throw new Error(
+                        "The server returned an invalid response."
+                    );
+
+                }
+
+            }
+
+            if (!response.ok || !result.success) {
+
+                throw new Error(
+                    result.message ||
+                    `Registration failed. Server returned ${response.status}.`
+                );
+
+            }
+
+            message.textContent =
+                result.message ||
+                "Account created successfully! Please login.";
+
+            message.style.color = "#167b3f";
+
+            document.getElementById("registerForm").reset();
+
+            passwordStrength.textContent =
+                "Password must contain at least 8 characters.";
+
+            passwordStrength.className = "";
+
+            passwordMatch.textContent = "";
+
+            document.querySelectorAll(".toggle-password").forEach(button => {
+
+                const input = document.getElementById(button.dataset.target);
+
+                input.type = "password";
+                button.textContent = "Show";
+                button.setAttribute("aria-pressed", "false");
+
+            });
+
+            button.textContent = "Account Created";
+
+            setTimeout(() => {
+
+                window.location.href = loginUrl;
+
+            }, 1500);
+
+            return;
+
+        } catch (error) {
+
+            console.error("Registration error:", error);
+
+            message.textContent =
+                error.message || "Unable to create account.";
+
+            message.style.color = "#c72626";
+
+        } finally {
+
+            if (!message.classList.contains("success")) {
+                button.disabled = false;
+                button.textContent = "Create Account";
+            }
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

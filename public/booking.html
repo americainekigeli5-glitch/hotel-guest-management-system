@@ -1,0 +1,1134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08233c">
+    <title>Room Booking | Hotel Guest Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="booking-page">
+
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Hotel Guest Management System home">
+            <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M7 43V15l9-5v33M16 43V6l16-4v41M32 43V17l9 5v21M3 43h42M13 16h-2m2 6h-2m2 6h-2m2 6h-2m11-26h3m-3 7h3m-3 7h3m-3 7h3m-3 7h3m11-12h2m-2 7h2m-2 7h2"/>
+            </svg>
+            <span>HOTEL GUEST <strong>MANAGEMENT SYSTEM</strong></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html">⌂ Home</a>
+            <a href="about.html">ⓘ About</a>
+            <a href="rooms.html">▰ Rooms</a>
+            <a href="services.html">✦ Services</a>
+            <a href="guests.html">♟ Guests</a>
+            <a href="form.html">＋ Register Guest</a>
+            <a class="active" href="booking.html" aria-current="page">▦ Room Booking</a>
+            <a href="contact.html">✉ Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="booking-hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">WELCOME TO YOUR NEXT GETAWAY</p>
+                <h1 id="hero-title">Book Your Stay</h1>
+                <p>Experience comfort, luxury and excellence.</p>
+                <a class="hero-link" href="#booking-panel">
+                    Your perfect stay awaits <span aria-hidden="true">›</span>
+                </a>
+            </div>
+        </section>
+
+        <div class="booking-layout">
+
+            <!-- BOOKING FORM -->
+            <section class="panel booking-panel" id="booking-panel">
+                <h2 class="panel-heading" id="booking-title">
+                    <span aria-hidden="true">▦</span> Room Booking
+                </h2>
+
+                <div class="panel-content">
+                    <p class="panel-intro">
+                        Enter the guest information and reservation details below.
+                    </p>
+
+                    <p class="panel-intro" id="bookingWelcome" role="status" hidden></p>
+
+                    <!-- BOOKING CONFIRMATION -->
+                    <section
+                        id="bookingConfirmation"
+                        class="booking-confirmation"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    >
+                        <div class="receipt-heading">
+                            <div>
+                                <p class="receipt-brand">HOTEL GUEST MANAGEMENT SYSTEM</p>
+                                <h3 id="receiptTitle">OFFICIAL BOOKING CONFIRMATION</h3>
+                                <p>Guest Reservation Statement</p>
+                            </div>
+                            <p class="receipt-status" id="receiptStatus">PAYMENT PENDING</p>
+                        </div>
+
+                        <p id="confirmationMessage"></p>
+
+                        <div class="receipt-total" aria-label="Payment summary">
+                            <div>
+                                <span>Total accommodation amount</span>
+                                <strong id="receiptTotal"></strong>
+                            </div>
+                            <div>
+                                <span>Amount received</span>
+                                <strong id="receiptAmountReceived"></strong>
+                            </div>
+                            <div>
+                                <span>Balance due</span>
+                                <strong id="receiptBalanceDue"></strong>
+                            </div>
+                        </div>
+
+                        <dl id="bookingReceiptDetails" class="booking-receipt-details"></dl>
+
+                        <p class="receipt-payment-note">
+                            This document confirms your hotel reservation.
+                            It is not proof of payment. Payment is confirmed
+                            only after it has been received and verified by the hotel.
+                        </p>
+
+                        <div class="receipt-actions">
+                            <button id="printReceiptButton" class="receipt-action" type="button">
+                                Print Booking Confirmation
+                            </button>
+
+                            <button id="downloadReceiptButton" class="receipt-action" type="button">
+                                Download Booking Confirmation
+                            </button>
+                        </div>
+                    </section>
+
+                    <form id="bookingForm">
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="guest_name">♟ Guest Name</label>
+                                <input
+                                    type="text"
+                                    id="guest_name"
+                                    maxlength="120"
+                                    autocomplete="name"
+                                    placeholder="Enter guest's full name"
+                                    required
+                                    readonly
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="guest_email">✉ Guest Email</label>
+                                <input
+                                    type="email"
+                                    id="guest_email"
+                                    maxlength="120"
+                                    autocomplete="email"
+                                    placeholder="guest@example.com"
+                                    required
+                                    readonly
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="guest_phone">☎ Guest Phone</label>
+                                <input
+                                    type="tel"
+                                    id="guest_phone"
+                                    maxlength="30"
+                                    autocomplete="tel"
+                                    placeholder="Enter phone number"
+                                    required
+                                    readonly
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="number_of_guests">♟ Number of Guests</label>
+                                <input
+                                    type="number"
+                                    id="number_of_guests"
+                                    min="1"
+                                    value="2"
+                                    required
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="check_in_date">▦ Check-in Date</label>
+                                <input type="date" id="check_in_date" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="check_out_date">▦ Check-out Date</label>
+                                <input type="date" id="check_out_date" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="room_type">▰ Room Type</label>
+                                <select id="room_type" required>
+                                    <option value="">Loading available room types...</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="room_id">▰ Available Room Number</label>
+                                <select id="room_id" required>
+                                    <option value="">Select a room type first</option>
+                                </select>
+                            </div>
+
+                            <div class="field field-wide">
+                                <p id="selectedRoomInfo" class="panel-intro" aria-live="polite">
+                                    Select a room to view its price.
+                                </p>
+                            </div>
+
+                            <div class="field">
+                                <label for="meal_preference">♨ Meal Preference</label>
+                                <select id="meal_preference" required>
+                                    <option value="">Select meal preference</option>
+                                    <option value="Breakfast">Breakfast</option>
+                                    <option value="Half Board">Half Board</option>
+                                    <option value="Full Board">Full Board</option>
+                                    <option value="No Meals">No Meals</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="payment_method">▣ Payment Method</label>
+                                <select id="payment_method" required>
+                                    <option value="">Select payment method</option>
+                                    <option value="MTN Mobile Money">MTN Mobile Money</option>
+                                    <option value="Airtel Money">Airtel Money</option>
+                                    <option value="Visa Card">Visa Card</option>
+                                    <option value="Mastercard">Mastercard</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                </select>
+                            </div>
+
+                            <div class="field field-wide">
+                                <label for="special_requests">● Special Requests</label>
+                                <textarea
+                                    id="special_requests"
+                                    rows="2"
+                                    placeholder="Add any special requests (optional)"
+                                ></textarea>
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="submit-button"
+                            id="bookingButton"
+                        >
+                            <span aria-hidden="true">✓</span> Create Booking
+                        </button>
+
+                        <p id="bookingMessage" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+
+            <!-- BOOKING INFORMATION -->
+            <section class="panel bookings-panel">
+                <h2 class="panel-heading" id="bookings-title">
+                    <span aria-hidden="true">☷</span> Booking Information
+                </h2>
+
+                <div class="panel-content">
+                    <div class="booking-toolbar">
+                        <p class="panel-intro">
+                            Saved guest bookings are displayed below.
+                        </p>
+
+                        <label class="search-box" for="bookingSearch">
+                            <span aria-hidden="true">⌕</span>
+                            <input
+                                id="bookingSearch"
+                                type="search"
+                                placeholder="Search bookings..."
+                                autocomplete="off"
+                            >
+                        </label>
+                    </div>
+
+                    <p id="loadingBookings" class="table-message" role="status" aria-live="polite"></p>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Booking ID</th>
+                                    <th scope="col">Guest Name</th>
+                                    <th scope="col">Phone</th>
+                                    <th scope="col">Room</th>
+                                    <th scope="col">Guests</th>
+                                    <th scope="col">Check-in</th>
+                                    <th scope="col">Check-out</th>
+                                    <th scope="col">Meal</th>
+                                    <th scope="col">Special Requests</th>
+                                    <th scope="col">Payment Method</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="bookingTableBody">
+                                <tr>
+                                    <td class="empty-state" colspan="11">
+                                        Loading bookings...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="bookingCount" class="booking-count"></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="index.html" aria-label="Hotel home">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M7 43V15l9-5v33M16 43V6l16-4v41M32 43V17l9 5v21M3 43h42"/>
+            </svg>
+        </a>
+
+        <p>© 2026 Hotel Guest Management System. All rights reserved.</p>
+
+        <div class="social-links" aria-label="Social media">
+            <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
+            <a href="https://www.twitter.com/" aria-label="X">𝕏</a>
+            <a href="https://www.linkedin.com/" aria-label="LinkedIn">in</a>
+            <a href="https://www.youtube.com/" aria-label="YouTube">▶</a>
+        </div>
+    </footer>
+
+    <script>
+        "use strict";
+
+        // BACKEND ADDRESS
+        const API_HOST = window.location.hostname || "localhost";
+        const API_URL = `http://${API_HOST}:3000`;
+
+        // PAGE ELEMENTS
+        const roomTypeSelect = document.getElementById("room_type");
+        const roomSelect = document.getElementById("room_id");
+        const bookingForm = document.getElementById("bookingForm");
+        const bookingMessage = document.getElementById("bookingMessage");
+        const bookingConfirmation = document.getElementById("bookingConfirmation");
+        const confirmationMessage = document.getElementById("confirmationMessage");
+        const bookingReceiptDetails = document.getElementById("bookingReceiptDetails");
+        const receiptTotal = document.getElementById("receiptTotal");
+        const receiptAmountReceived = document.getElementById("receiptAmountReceived");
+        const receiptBalanceDue = document.getElementById("receiptBalanceDue");
+        const receiptStatus = document.getElementById("receiptStatus");
+        const printReceiptButton = document.getElementById("printReceiptButton");
+        const downloadReceiptButton = document.getElementById("downloadReceiptButton");
+        const bookingTableBody = document.getElementById("bookingTableBody");
+        const bookingsMessage = document.getElementById("loadingBookings");
+        const bookingCount = document.getElementById("bookingCount");
+        const bookingSearch = document.getElementById("bookingSearch");
+        const checkIn = document.getElementById("check_in_date");
+        const checkOut = document.getElementById("check_out_date");
+        const bookingButton = document.getElementById("bookingButton");
+        const numberOfGuests = document.getElementById("number_of_guests");
+        const selectedRoomInfo = document.getElementById("selectedRoomInfo");
+
+        let allBookings = [];
+        let availableRooms = [];
+        let currentUser = null;
+        let currentReceiptLines = [];
+
+        let requestedRoomId =
+            new URLSearchParams(window.location.search).get("room_id");
+
+        // REDIRECT TO LOGIN
+        function redirectToLogin() {
+            const roomQuery = /^\d+$/.test(requestedRoomId || "")
+                ? `?room_id=${encodeURIComponent(requestedRoomId)}`
+                : "";
+
+            window.location.replace(`login.html${roomQuery}`);
+        }
+
+        // READ SERVER RESPONSE SAFELY
+        async function readJsonResponse(response) {
+            const responseText = await response.text();
+
+            if (!responseText.trim()) {
+                throw new Error(
+                    `The server returned an empty response. HTTP status: ${response.status}`
+                );
+            }
+
+            try {
+                return JSON.parse(responseText);
+            } catch (error) {
+                console.error("Invalid server response:", responseText);
+                throw new Error("The server returned an invalid response.");
+            }
+        }
+
+        // CHECK LOGIN SESSION
+        async function loadCurrentUser() {
+            try {
+                const response = await fetch(`${API_URL}/api/auth/me`, {
+                    method: "GET",
+                    credentials: "include",
+                    cache: "no-store"
+                });
+
+                const result = await readJsonResponse(response);
+
+                if (!response.ok || !result.authenticated || !result.user) {
+                    redirectToLogin();
+                    return null;
+                }
+
+                currentUser = result.user;
+
+                document.getElementById("guest_name").value =
+                    currentUser.full_name || "";
+
+                document.getElementById("guest_email").value =
+                    currentUser.email || "";
+
+                document.getElementById("guest_phone").value =
+                    currentUser.phone || "";
+
+                const welcome = document.getElementById("bookingWelcome");
+
+                welcome.textContent =
+                    `Welcome, ${currentUser.full_name || "guest"}! You are now logged in.`;
+
+                welcome.hidden = false;
+
+                return currentUser;
+
+            } catch (error) {
+                console.error("Could not load user session:", error);
+                redirectToLogin();
+                return null;
+            }
+        }
+
+        // DATE SETTINGS
+        function getTodayDate() {
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            return now.toISOString().slice(0, 10);
+        }
+
+        const today = getTodayDate();
+
+        checkIn.min = today;
+        checkOut.min = today;
+
+        // FORMAT DATE
+        function formatDate(value) {
+            if (!value) return "";
+
+            if (value instanceof Date) {
+                const date = new Date(value);
+                date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+                return date.toISOString().slice(0, 10);
+            }
+
+            return String(value).slice(0, 10);
+        }
+
+        // FORMAT UGX
+        function formatReceiptAmount(amount) {
+            const numericAmount = Number(amount);
+
+            if (!Number.isFinite(numericAmount)) {
+                return "UGX 0";
+            }
+
+            return "UGX " + new Intl.NumberFormat("en-UG", {
+                maximumFractionDigits: 0
+            }).format(numericAmount);
+        }
+
+        // GET NUMBER OF NIGHTS
+        function calculateNights(startDate, endDate) {
+            if (!startDate || !endDate || endDate <= startDate) {
+                return 0;
+            }
+
+            const start = new Date(`${startDate}T00:00:00Z`);
+            const end = new Date(`${endDate}T00:00:00Z`);
+
+            return Math.round(
+                (end - start) / (24 * 60 * 60 * 1000)
+            );
+        }
+
+        // GET SELECTED ROOM
+        function getSelectedRoom() {
+            return availableRooms.find(
+                room => String(room.room_id) === String(roomSelect.value)
+            ) || null;
+        }
+
+        // DISPLAY SELECTED ROOM PRICE AND TOTAL
+        function updateSelectedRoomInformation() {
+            const room = getSelectedRoom();
+
+            if (!room) {
+                selectedRoomInfo.textContent =
+                    "Select a room to view its price.";
+                return;
+            }
+
+            const nights = calculateNights(checkIn.value, checkOut.value);
+            const price = Number(room.price_per_night);
+            const total = price * nights;
+
+            let information =
+                `Room type: ${room.room_type} | ` +
+                `Room number: ${room.room_number} | ` +
+                `Price per night: ${formatReceiptAmount(price)}`;
+
+            if (nights > 0) {
+                information +=
+                    ` | ${nights} night(s) | Total: ${formatReceiptAmount(total)}`;
+            } else {
+                information +=
+                    " | Select valid check-in and check-out dates to calculate the total.";
+            }
+
+            selectedRoomInfo.textContent = information;
+        }
+
+        // CHECK-IN DATE CHANGE
+        checkIn.addEventListener("change", () => {
+            checkOut.min = checkIn.value || today;
+
+            if (checkOut.value && checkOut.value <= checkIn.value) {
+                checkOut.value = "";
+            }
+
+            loadRooms();
+        });
+
+        // CHECK-OUT DATE CHANGE
+        checkOut.addEventListener("change", () => {
+            loadRooms();
+        });
+
+        // LOAD AVAILABLE ROOMS
+        async function loadRooms() {
+            const roomIdToRestore = roomSelect.value || requestedRoomId;
+
+            try {
+                const response = await fetch(`${API_URL}/api/rooms`, {
+                    method: "GET",
+                    credentials: "include",
+                    cache: "no-store"
+                });
+
+                const result = await readJsonResponse(response);
+
+                // The existing rooms API returns a direct array.
+                // This also accepts the alternative wrapped response.
+                const rooms = Array.isArray(result)
+                    ? result
+                    : result.rooms;
+
+                if (!response.ok || !Array.isArray(rooms)) {
+                    throw new Error(
+                        result.message || "Could not load rooms."
+                    );
+                }
+
+                const hasDateRange =
+                    checkIn.value &&
+                    checkOut.value &&
+                    checkOut.value > checkIn.value;
+
+                availableRooms = rooms.filter(room => {
+                    const roomIsAvailable =
+                        String(room.status || "").toLowerCase() === "available";
+
+                    if (!roomIsAvailable) return false;
+
+                    if (!hasDateRange) return true;
+
+                    const hasOverlap = allBookings.some(booking => {
+                        const status = String(
+                            booking.booking_status || ""
+                        ).toLowerCase();
+
+                        return (
+                            String(booking.room_id) === String(room.room_id) &&
+                            ["booked", "checked in"].includes(status) &&
+                            formatDate(booking.check_in_date) < checkOut.value &&
+                            formatDate(booking.check_out_date) > checkIn.value
+                        );
+                    });
+
+                    return !hasOverlap;
+                });
+
+                const requestedRoom = availableRooms.find(
+                    room => String(room.room_id) === String(roomIdToRestore)
+                );
+
+                const selectedType = requestedRoom
+                    ? requestedRoom.room_type
+                    : roomTypeSelect.value;
+
+                const roomTypes = [
+                    ...new Set(
+                        availableRooms
+                            .map(room => String(room.room_type || "").trim())
+                            .filter(Boolean)
+                    )
+                ].sort((a, b) => a.localeCompare(b));
+
+                roomTypeSelect.replaceChildren(
+                    new Option(
+                        roomTypes.length
+                            ? "Select an available room type"
+                            : "No room types available",
+                        ""
+                    )
+                );
+
+                roomTypes.forEach(type => {
+                    const count = availableRooms.filter(
+                        room => room.room_type === type
+                    ).length;
+
+                    roomTypeSelect.add(
+                        new Option(`${type} (${count} available)`, type)
+                    );
+                });
+
+                if (roomTypes.includes(selectedType)) {
+                    roomTypeSelect.value = selectedType;
+                }
+
+                updateAvailableRoomOptions(roomIdToRestore);
+
+                if (roomIdToRestore && !requestedRoom) {
+                    bookingMessage.textContent =
+                        "The selected room is no longer available for these dates. Please choose another room.";
+
+                    bookingMessage.className = "form-message is-error";
+
+                } else if (
+                    bookingMessage.textContent.includes(
+                        "selected room is no longer available"
+                    )
+                ) {
+                    bookingMessage.textContent = "";
+                    bookingMessage.className = "form-message";
+                }
+
+                requestedRoomId = "";
+                updateSelectedRoomInformation();
+
+            } catch (error) {
+                console.error("Could not load rooms:", error);
+
+                roomTypeSelect.replaceChildren(
+                    new Option("Unable to load room types", "")
+                );
+
+                roomSelect.replaceChildren(
+                    new Option("Unable to load rooms", "")
+                );
+
+                selectedRoomInfo.textContent =
+                    "Unable to load room information.";
+            }
+        }
+
+        // UPDATE ROOM NUMBER OPTIONS
+        function updateAvailableRoomOptions(selectedRoomId = "") {
+            const selectedType = roomTypeSelect.value;
+
+            const matchingRooms = availableRooms.filter(
+                room => room.room_type === selectedType
+            );
+
+            roomSelect.replaceChildren(
+                new Option(
+                    !selectedType
+                        ? "Select a room type first"
+                        : matchingRooms.length
+                            ? "Select an available room number"
+                            : "No available rooms for this type",
+                    ""
+                )
+            );
+
+            matchingRooms.forEach(room => {
+                const price = new Intl.NumberFormat("en-UG", {
+                    maximumFractionDigits: 0
+                }).format(Number(room.price_per_night));
+
+                roomSelect.add(
+                    new Option(
+                        `Room ${room.room_number} - UGX ${price}`,
+                        room.room_id
+                    )
+                );
+            });
+
+            if (matchingRooms.some(
+                room => String(room.room_id) === String(selectedRoomId)
+            )) {
+                roomSelect.value = selectedRoomId;
+            }
+
+            updateSelectedRoomInformation();
+        }
+
+        roomTypeSelect.addEventListener("change", () => {
+            updateAvailableRoomOptions();
+        });
+
+        roomSelect.addEventListener("change", () => {
+            updateSelectedRoomInformation();
+        });
+
+        // CREATE AND DISPLAY BOOKING CONFIRMATION
+        function renderBookingReceipt(bookingId, guest, bookingData, room, serverResult) {
+            const checkInDate = formatDate(bookingData.check_in_date);
+            const checkOutDate = formatDate(bookingData.check_out_date);
+
+            const numberOfNights = calculateNights(
+                checkInDate,
+                checkOutDate
+            );
+
+            const nightlyRate = Number(room?.price_per_night || 0);
+
+            const calculatedTotal =
+                nightlyRate > 0 && numberOfNights > 0
+                    ? nightlyRate * numberOfNights
+                    : 0;
+
+            const totalAmount = Number(
+                serverResult.total_amount ?? calculatedTotal
+            );
+
+            const amountReceived = Number(
+                serverResult.amount_received ?? 0
+            );
+
+            const balanceDue = Number(
+                serverResult.balance_due ?? Math.max(
+                    totalAmount - amountReceived,
+                    0
+                )
+            );
+
+            const paymentStatus =
+                serverResult.payment_status || "Pending";
+
+            const details = [
+                ["Receipt number", `HGMS-${bookingId}`],
+                ["Booking reference", String(bookingId)],
+                ["Booking status", "Booked"],
+                ["Payment status", paymentStatus],
+                ["Guest name", guest.full_name || "Not provided"],
+                ["Guest email", guest.email || "Not provided"],
+                ["Guest phone", guest.phone || "Not provided"],
+                ["Room type", room?.room_type || roomTypeSelect.value || "Not available"],
+                ["Room number", room?.room_number || "Not available"],
+                ["Check-in date", checkInDate],
+                ["Check-out date", checkOutDate],
+                ["Number of nights", String(numberOfNights)],
+                ["Number of guests", String(bookingData.number_of_guests)],
+                ["Meal preference", bookingData.meal_preference || "Not selected"],
+                ["Payment method", bookingData.payment_method || "Not selected"],
+                ["Room rate per night", formatReceiptAmount(nightlyRate)],
+                ["Special requests", bookingData.special_requests || "None"],
+                ["Receipt date", new Date().toLocaleString()]
+            ];
+
+            receiptTotal.textContent = formatReceiptAmount(totalAmount);
+            receiptAmountReceived.textContent =
+                formatReceiptAmount(amountReceived);
+            receiptBalanceDue.textContent =
+                formatReceiptAmount(balanceDue);
+
+            receiptStatus.textContent =
+                amountReceived > 0 && balanceDue <= 0
+                    ? "PAYMENT RECORDED"
+                    : "PAYMENT PENDING";
+
+            currentReceiptLines = [
+                "HOTEL GUEST MANAGEMENT SYSTEM",
+                "OFFICIAL BOOKING CONFIRMATION",
+                "",
+                `Receipt number: HGMS-${bookingId}`,
+                `Booking reference: ${bookingId}`,
+                `Total accommodation amount: ${formatReceiptAmount(totalAmount)}`,
+                `Amount received: ${formatReceiptAmount(amountReceived)}`,
+                `Balance due: ${formatReceiptAmount(balanceDue)}`,
+                "",
+                ...details.map(([label, value]) => `${label}: ${value}`),
+                "",
+                "This document confirms your hotel reservation.",
+                "It is not proof of payment."
+            ];
+
+            bookingReceiptDetails.replaceChildren();
+
+            details.forEach(([label, value]) => {
+                const term = document.createElement("dt");
+                term.textContent = label;
+
+                const description = document.createElement("dd");
+                description.textContent = value;
+
+                bookingReceiptDetails.append(term, description);
+            });
+
+            confirmationMessage.textContent =
+                "Your reservation has been saved successfully. Please keep this confirmation for your records.";
+        }
+
+        // PRINT CONFIRMATION
+        printReceiptButton.addEventListener("click", () => {
+            window.print();
+        });
+
+        // DOWNLOAD CONFIRMATION
+        downloadReceiptButton.addEventListener("click", () => {
+            if (!currentReceiptLines.length) return;
+
+            const receiptText = currentReceiptLines.join("\n");
+
+            const file = new Blob(
+                [receiptText],
+                { type: "text/plain;charset=utf-8" }
+            );
+
+            const downloadUrl = URL.createObjectURL(file);
+            const link = document.createElement("a");
+
+            link.href = downloadUrl;
+            link.download = `booking-confirmation-${Date.now()}.txt`;
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            URL.revokeObjectURL(downloadUrl);
+        });
+
+        // DISPLAY BOOKINGS
+        function renderBookings() {
+            const searchTerm = bookingSearch.value.trim().toLowerCase();
+
+            const visibleBookings = allBookings.filter(booking => {
+                const searchable = [
+                    booking.booking_id,
+                    booking.full_name,
+                    booking.phone,
+                    booking.room_number,
+                    booking.room_type,
+                    booking.number_of_guests,
+                    formatDate(booking.check_in_date),
+                    formatDate(booking.check_out_date),
+                    booking.meal_preference,
+                    booking.special_requests,
+                    booking.payment_method,
+                    booking.booking_status
+                ].join(" ").toLowerCase();
+
+                return searchable.includes(searchTerm);
+            });
+
+            bookingTableBody.replaceChildren();
+
+            if (!visibleBookings.length) {
+                const row = bookingTableBody.insertRow();
+                const cell = row.insertCell();
+
+                cell.colSpan = 11;
+                cell.className = "empty-state";
+                cell.textContent = allBookings.length
+                    ? "No bookings match your search."
+                    : "No bookings found.";
+
+            } else {
+                visibleBookings.forEach(booking => {
+                    const row = bookingTableBody.insertRow();
+
+                    const values = [
+                        booking.booking_id,
+                        booking.full_name || "Guest details unavailable",
+                        booking.phone || "Not available",
+                        `${booking.room_number || ""} - ${booking.room_type || ""}`,
+                        booking.number_of_guests,
+                        formatDate(booking.check_in_date),
+                        formatDate(booking.check_out_date),
+                        booking.meal_preference,
+                        booking.special_requests || "None",
+                        booking.payment_method,
+                        booking.booking_status || "Unknown"
+                    ];
+
+                    values.forEach((value, index) => {
+                        const cell = row.insertCell();
+
+                        if (index === 10) {
+                            const status = document.createElement("span");
+
+                            const statusClass = String(value || "unknown")
+                                .toLowerCase()
+                                .replace(/\s+/g, "-");
+
+                            status.className =
+                                `status-badge status-${statusClass}`;
+
+                            status.textContent = value || "Unknown";
+                            cell.appendChild(status);
+
+                        } else {
+                            cell.textContent = value == null ? "" : value;
+                        }
+                    });
+                });
+            }
+
+            bookingCount.textContent =
+                `Showing ${visibleBookings.length} booking${visibleBookings.length === 1 ? "" : "s"}`;
+        }
+
+        // LOAD BOOKINGS FROM DATABASE
+        async function loadBookings() {
+            bookingsMessage.textContent = "Loading booking information...";
+
+            try {
+                const response = await fetch(`${API_URL}/api/bookings`, {
+                    method: "GET",
+                    credentials: "include",
+                    cache: "no-store"
+                });
+
+                const result = await readJsonResponse(response);
+
+                if (
+                    !response.ok ||
+                    !result.success ||
+                    !Array.isArray(result.bookings)
+                ) {
+                    throw new Error(
+                        result.message || "Could not load booking information."
+                    );
+                }
+
+                allBookings = result.bookings;
+                bookingsMessage.textContent = "";
+
+                renderBookings();
+
+            } catch (error) {
+                console.error("Could not load bookings:", error);
+
+                allBookings = [];
+                bookingTableBody.replaceChildren();
+
+                const row = bookingTableBody.insertRow();
+                const cell = row.insertCell();
+
+                cell.colSpan = 11;
+                cell.className = "empty-state error-state";
+                cell.textContent =
+                    "Unable to load bookings. Check that the API server is running, then refresh.";
+
+                bookingsMessage.textContent = error.message;
+                bookingCount.textContent = "";
+            }
+        }
+
+        // BOOKING SEARCH
+        bookingSearch.addEventListener("input", renderBookings);
+
+        // SUBMIT BOOKING
+        bookingForm.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            if (!bookingForm.reportValidity()) return;
+
+            if (checkOut.value <= checkIn.value) {
+                bookingMessage.textContent =
+                    "Check-out date must be after check-in date.";
+
+                bookingMessage.className = "form-message is-error";
+                checkOut.focus();
+                return;
+            }
+
+            const authenticatedUser = await loadCurrentUser();
+
+            if (!authenticatedUser) return;
+
+            if (!roomSelect.value) {
+                bookingMessage.textContent =
+                    "Please select an available room.";
+
+                bookingMessage.className = "form-message is-error";
+                roomSelect.focus();
+                return;
+            }
+
+            const bookingData = {
+                room_id: Number(roomSelect.value),
+                number_of_guests: Number(numberOfGuests.value),
+                check_in_date: checkIn.value,
+                check_out_date: checkOut.value,
+                meal_preference:
+                    document.getElementById("meal_preference").value,
+                special_requests:
+                    document.getElementById("special_requests").value.trim(),
+                payment_method:
+                    document.getElementById("payment_method").value
+            };
+
+            const selectedRoom = getSelectedRoom();
+
+            if (!selectedRoom) {
+                bookingMessage.textContent =
+                    "The selected room is no longer available. Please select another room.";
+
+                bookingMessage.className = "form-message is-error";
+                return;
+            }
+
+            bookingButton.disabled = true;
+            bookingButton.textContent = "Saving booking...";
+
+            bookingMessage.textContent = "";
+            bookingMessage.className = "form-message";
+
+            bookingConfirmation.hidden = true;
+            currentReceiptLines = [];
+
+            try {
+                const response = await fetch(`${API_URL}/api/bookings`, {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(bookingData)
+                });
+
+                const result = await readJsonResponse(response);
+
+                if (!response.ok || !result.success || !result.booking_id) {
+                    throw new Error(
+                        result.message ||
+                        result.error ||
+                        "Booking could not be saved."
+                    );
+                }
+
+                // DISPLAY THE SERVER'S BOOKING AND PAYMENT AMOUNTS
+                renderBookingReceipt(
+                    result.booking_id,
+                    authenticatedUser,
+                    bookingData,
+                    selectedRoom,
+                    result
+                );
+
+                bookingConfirmation.hidden = false;
+
+                bookingConfirmation.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+                bookingMessage.textContent = "";
+                bookingMessage.className = "form-message";
+
+                // PRINT THE HOTEL BOOKING CONFIRMATION
+                window.setTimeout(() => {
+                    window.print();
+                }, 500);
+
+                // RESET FORM
+                bookingForm.reset();
+
+                numberOfGuests.value = 2;
+                checkIn.min = today;
+                checkOut.min = today;
+
+                // RESTORE LOGGED-IN USER DETAILS
+                document.getElementById("guest_name").value =
+                    authenticatedUser.full_name || "";
+
+                document.getElementById("guest_email").value =
+                    authenticatedUser.email || "";
+
+                document.getElementById("guest_phone").value =
+                    authenticatedUser.phone || "";
+
+                selectedRoomInfo.textContent =
+                    "Select a room to view its price.";
+
+                // REFRESH BOOKINGS AND ROOMS
+                await loadBookings();
+                await loadRooms();
+
+            } catch (error) {
+                console.error("Could not save booking:", error);
+
+                bookingMessage.textContent =
+                    error.message || "Booking could not be saved. Please try again.";
+
+                bookingMessage.className = "form-message is-error";
+
+            } finally {
+                bookingButton.disabled = false;
+
+                bookingButton.innerHTML =
+                    '<span aria-hidden="true">✓</span> Create Booking';
+            }
+        });
+
+        // INITIALIZE PAGE
+        async function initializeBookingPage() {
+            console.log("Booking page starting...");
+            console.log("Backend API:", API_URL);
+
+            const user = await loadCurrentUser();
+
+            if (!user) return;
+
+            // Load bookings first so room availability can be checked
+            // against existing reservations.
+            await loadBookings();
+            await loadRooms();
+
+            console.log("Booking page initialized successfully.");
+        }
+
+        initializeBookingPage();
+    </script>
+
+</body>
+</html>

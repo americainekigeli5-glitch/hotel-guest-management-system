@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Create Administrator | Royal Haven Hotel</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.68),
+                    rgba(0, 0, 0, 0.68)
+                ),
+                url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=80")
+                center / cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 25px;
+        }
+
+
+        .container {
+
+            width: 100%;
+            max-width: 500px;
+        }
+
+
+        .hotel-header {
+
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+
+        .hotel-header h1 {
+
+            font-size: 32px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+
+        .hotel-header p {
+
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+
+        .card {
+
+            background: rgba(255,255,255,0.97);
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 25px 70px
+                rgba(0,0,0,0.35);
+        }
+
+
+        h2 {
+
+            text-align: center;
+
+            color: #222;
+
+            margin-bottom: 8px;
+        }
+
+
+        .description {
+
+            text-align: center;
+
+            color: #777;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+            margin-bottom: 25px;
+        }
+
+
+        .form-group {
+
+            margin-bottom: 18px;
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #333;
+
+            font-weight: 600;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border:
+                1px solid #d4d4d4;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+
+        input:focus {
+
+            border-color: #8b6b3f;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(139,107,63,0.12);
+        }
+
+
+        .password-note {
+
+            margin-top: 6px;
+
+            font-size: 12px;
+
+            color: #777;
+        }
+
+
+        .button {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            background: #8b6b3f;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+        }
+
+
+        .button:hover {
+
+            background: #6f542f;
+        }
+
+
+        .button:disabled {
+
+            opacity: 0.65;
+
+            cursor: not-allowed;
+        }
+
+
+        .message {
+
+            display: none;
+
+            margin-bottom: 18px;
+
+            padding: 12px 14px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+        }
+
+
+        .message.error {
+
+            display: block;
+
+            background: #fde8e8;
+
+            color: #a61b1b;
+
+            border:
+                1px solid #f2b8b8;
+        }
+
+
+        .message.success {
+
+            display: block;
+
+            background: #e8f8ee;
+
+            color: #166534;
+
+            border:
+                1px solid #b8e3c7;
+        }
+
+
+        .links {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid #e5e5e5;
+        }
+
+
+        .links a {
+
+            color: #8b6b3f;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+
+        .footer {
+
+            text-align: center;
+
+            color: white;
+
+            font-size: 12px;
+
+            margin-top: 20px;
+
+            opacity: 0.85;
+        }
+
+
+        @media (max-width: 500px) {
+
+            .card {
+                padding: 25px 20px;
+            }
+
+            .hotel-header h1 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="hotel-header">
+
+        <h1>
+            ROYAL HAVEN HOTEL
+        </h1>
+
+        <p>
+            Comfort. Luxury. Five-Star Hospitality.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            Create Administrator Account
+        </h2>
+
+        <p class="description">
+
+            Create the administrator account
+            that will be used to manage the
+            Hotel Guest Management System.
+
+        </p>
+
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+
+        <form id="registerForm">
+
+
+            <div class="form-group">
+
+                <label for="username">
+                    Administrator Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Example: admin"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="full_name">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Administrator full name"
+                    autocomplete="name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="email">
+                    Administrator Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="admin@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <div class="password-note">
+                    Password must contain at least 8 characters.
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Repeat password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="button"
+                id="registerButton"
+            >
+                Create Administrator Account
+            </button>
+
+
+        </form>
+
+
+        <div class="links">
+
+            <a href="admin-login.html">
+                Already have an administrator account?
+                Sign in
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+
+        Hotel Guest Management System
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+    const API_BASE =
+        `${window.location.protocol}//${window.location.hostname}:3000`;
+
+
+    const form =
+        document.getElementById("registerForm");
+
+
+    const message =
+        document.getElementById("message");
+
+
+    const registerButton =
+        document.getElementById("registerButton");
+
+
+    function showMessage(text, type) {
+
+        message.textContent = text;
+
+        message.className =
+            `message ${type}`;
+
+    }
+
+
+    async function checkSetup() {
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_BASE}/api/admin/setup-status`,
+                    {
+                        credentials: "include",
+                        cache: "no-store"
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            if (!response.ok || !result.success) {
+
+                throw new Error(
+                    result.message ||
+                    "Unable to check administrator setup."
+                );
+
+            }
+
+
+            if (!result.setupRequired) {
+
+                showMessage(
+                    "An administrator account already exists. Please use the administrator login page.",
+                    "error"
+                );
+
+                form.style.display = "none";
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            showMessage(
+                "Unable to connect to the hotel server. Make sure the Node.js backend is running on port 3000.",
+                "error"
+            );
+
+        }
+
+    }
+
+
+    form.addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            message.className =
+                "message";
+
+            message.textContent =
+                "";
+
+
+            const username =
+                document
+                    .getElementById("username")
+                    .value
+                    .trim();
+
+
+            const full_name =
+                document
+                    .getElementById("full_name")
+                    .value
+                    .trim();
+
+
+            const email =
+                document
+                    .getElementById("email")
+                    .value
+                    .trim();
+
+
+            const password =
+                document
+                    .getElementById("password")
+                    .value;
+
+
+            const confirmPassword =
+                document
+                    .getElementById("confirmPassword")
+                    .value;
+
+
+            if (password.length < 8) {
+
+                showMessage(
+                    "Password must be at least 8 characters.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            if (password !== confirmPassword) {
+
+                showMessage(
+                    "Passwords do not match.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            registerButton.disabled = true;
+
+            registerButton.textContent =
+                "Creating Account...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        `${API_BASE}/api/admin/register`,
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            credentials: "include",
+
+                            body: JSON.stringify({
+
+                                username:
+                                    username,
+
+                                full_name:
+                                    full_name,
+
+                                email:
+                                    email,
+
+                                password:
+                                    password,
+
+                                confirmPassword:
+                                    confirmPassword
+
+                            })
+                        }
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (!response.ok || !result.success) {
+
+                    throw new Error(
+                        result.message ||
+                        "Unable to create administrator account."
+                    );
+
+                }
+
+
+                showMessage(
+                    "Administrator account created successfully. Redirecting to login...",
+                    "success"
+                );
+
+
+                form.reset();
+
+
+                setTimeout(
+                    function() {
+
+                        window.location.href =
+                            "admin-login.html";
+
+                    },
+                    1200
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Administrator registration:",
+                    error
+                );
+
+
+                showMessage(
+                    error.message ||
+                    "Unable to create administrator account.",
+                    "error"
+                );
+
+            } finally {
+
+                registerButton.disabled =
+                    false;
+
+                registerButton.textContent =
+                    "Create Administrator Account";
+
+            }
+
+        }
+    );
+
+
+    checkSetup();
+
+</script>
+
+
+</body>
+</html>
