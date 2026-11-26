@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08233c">
+    <meta name="description" content="Explore hotel rooms, dining and facilities, and book a comfortable stay in Kigali.">
+    <title>Hotel Guest Management System | Book Your Stay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+    <header class="site-header home-header reference-header">
+        <a class="brand" href="index.html" aria-label="Hotel Guest Management System home">
+            <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M7 43V15l9-5v33M16 43V6l16-4v41M32 43V17l9 5v21M3 43h42M13 16h-2m2 6h-2m2 6h-2m2 6h-2m11-26h3m-3 7h3m-3 7h3m-3 7h3m-3 7h3m11-12h2m-2 7h2m-2 7h2" />
+            </svg>
+            <span>HOTEL GUEST<strong>MANAGEMENT SYSTEM</strong><small>Comfort. Care. Easy Booking.</small></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="active" href="index.html" aria-current="page">Home</a>
+            <a href="about.html">About</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="services.html">Services</a>
+            <a href="guests.html">Guests</a>
+            <a href="form.html">Register Guest</a>
+            <a href="booking.html">Room Booking</a>
+            <a href="contact.html">Contact</a>
+            <a id="loginLink" href="login.html">Login</a>
+            <a id="registerLink" href="register.html">Register</a>
+            <span id="accountWelcome" class="auth-nav-message" hidden></span>
+            <a id="logoutLink" href="#" hidden>Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="reference-hero" aria-labelledby="home-title">
+            <div class="reference-hero-copy">
+                <p class="reference-eyebrow">WELCOME TO</p>
+                <h1 id="home-title">Hotel Guest<br>Management System</h1>
+                <p class="reference-tagline">Comfort. Care. Easy Booking.</p>
+                <p class="reference-description">Find a comfortable room, enjoy thoughtful service, and make your stay in Kigali easy from the moment you arrive.</p>
+                <p class="reference-description" id="authGreeting" role="status" aria-live="polite" hidden></p>
+                <a class="reference-button" href="rooms.html">Book Your Stay <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <section class="reference-highlights" aria-label="Hotel highlights">
+            <div><span aria-hidden="true">▣</span><p>Luxurious<br>Rooms</p></div>
+            <div><span aria-hidden="true">◉</span><p>24/7<br>Support</p></div>
+            <div><span aria-hidden="true">◇</span><p>Excellent<br>Service</p></div>
+            <div><span aria-hidden="true">⌁</span><p>Free<br>Wi-Fi</p></div>
+            <div><span aria-hidden="true">♨</span><p>Delicious<br>Dining</p></div>
+        </section>
+
+        <section class="reference-welcome" aria-labelledby="welcome-title">
+            <div class="reference-welcome-copy">
+                <p class="reference-kicker">A WARM WELCOME IN KIGALI</p>
+                <h2 id="welcome-title">Welcome to Our Hotel</h2>
+                <p>Enjoy a comfortable and welcoming stay with restful rooms, attentive service, and convenient reservations. Our team is here to make every visit feel easy.</p>
+                <a class="reference-learn" href="about.html">Learn More <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="reference-showcase">
+                <a class="reference-showcase-card" href="rooms.html">
+                    <img src="images/hotel-room-banner.jpg" alt="A comfortable hotel guest room">
+                    <span><span aria-hidden="true">▣</span> Our Rooms</span>
+                </a>
+                <a class="reference-showcase-card" href="service-details.html?service=restaurant-dining">
+                    <img src="images/services/restaurant-dining.jpg" alt="Restaurant dining with a freshly prepared meal">
+                    <span><span aria-hidden="true">♨</span> Our Restaurant</span>
+                </a>
+                <a class="reference-showcase-card" href="about.html">
+                    <img src="images/hotel-lobby.png" alt="Hotel lobby and guest facilities">
+                    <span><span aria-hidden="true">✦</span> Our Facilities</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="home-services" aria-labelledby="home-services-title">
+            <div class="home-services-heading">
+                <p class="reference-kicker">HERE FOR YOU</p>
+                <h2 id="home-services-title">Our Services</h2>
+                <p>Thoughtful comforts and helpful services for every part of your stay.</p>
+            </div>
+            <div class="home-services-grid">
+                <article class="home-service-card">
+                    <img src="images/hotel-room-banner.jpg" alt="A comfortable hotel guest room">
+                    <div><h3>Accommodation</h3><p>Choose from room and suite options for your stay.</p></div>
+                    <a href="service-details.html?service=accommodation">View Details <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="home-service-card">
+                    <img src="images/services/restaurant-dining.jpg" alt="A freshly prepared restaurant meal">
+                    <div><h3>Restaurant &amp; Dining</h3><p>Explore dining, refreshments and menu selections.</p></div>
+                    <a href="service-details.html?service=restaurant-dining">View Details <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="home-service-card">
+                    <img src="images/services/room-service.jpg" alt="Fresh food prepared for in-room dining">
+                    <div><h3>Room Service</h3><p>Enjoy food and drinks in the comfort of your room.</p></div>
+                    <a href="service-details.html?service=room-service">View Details <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="home-service-card">
+                    <img src="images/services/gym-fitness.jpg" alt="Weights and fitness equipment in a gym">
+                    <div><h3>Gym &amp; Fitness</h3><p>Find fitness facilities and equipment for your visit.</p></div>
+                    <a href="service-details.html?service=gym-fitness">View Details <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="home-service-card">
+                    <img src="images/services/spa-relaxation.jpg" alt="Spa products and a relaxing treatment setting">
+                    <div><h3>Spa &amp; Relaxation</h3><p>Ask about massage, spa and relaxation options.</p></div>
+                    <a href="service-details.html?service=spa-relaxation">View Details <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="home-service-card">
+                    <img src="images/services/outdoor-recreation.jpg" alt="A shaded garden path with outdoor seating">
+                    <div><h3>Outdoor Recreation</h3><p>Enjoy garden spaces and outdoor recreation.</p></div>
+                    <a href="service-details.html?service=outdoor-recreation">View Details <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="home-service-card">
+                    <img src="images/services/banquet-setup.jpg" alt="A ballroom arranged for a banquet event">
+                    <div><h3>Events &amp; Conferences</h3><p>Plan a meeting, conference, wedding or celebration.</p></div>
+                    <a href="service-details.html?service=events-conferences">View Details <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="home-service-card">
+                    <img src="images/services/transport-parking.jpg" alt="A car for hotel transport arrangements">
+                    <div><h3>Transport &amp; Parking</h3><p>Ask about secure parking and transport assistance.</p></div>
+                    <a href="service-details.html?service=transport-parking">View Details <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="home-service-card">
+                    <img src="images/services/housekeeping.jpg" alt="A housekeeper cleaning a hotel room">
+                    <div><h3>Housekeeping</h3><p>Learn about housekeeping and guest assistance.</p></div>
+                    <a href="service-details.html?service=housekeeping">View Details <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="home-service-card">
+                    <img src="images/services/wifi-connectivity.jpg" alt="A laptop on a desk for work and connectivity">
+                    <div><h3>Wi-Fi &amp; Connectivity</h3><p>Stay connected during your visit.</p></div>
+                    <a href="service-details.html?service=wifi-connectivity">View Details <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+            <a class="home-services-link" href="services.html">View All Services <span aria-hidden="true">→</span></a>
+        </section>
+    </main>
+
+    <footer class="reference-footer">
+        <span>&copy; 2026 Hotel Guest Management System. All rights reserved.</span>
+        <div>
+            <a href="tel:0786958487">0786958487</a>
+            <a href="mailto:america@gmail.com">america@gmail.com</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </footer>
+    <script>
+        const API_HOST = window.location.hostname || "localhost";
+        const API_URL = `http://${API_HOST}:3000`;
+        const params = new URLSearchParams(window.location.search);
+        const roomId = params.get("book_room_id");
+        const validRoomId = /^\d+$/.test(roomId || "");
+        const authGreeting = document.getElementById("authGreeting");
+        const loginLink = document.getElementById("loginLink");
+        const registerLink = document.getElementById("registerLink");
+        if (validRoomId) {
+            const roomQuery = `?room_id=${encodeURIComponent(roomId)}`;
+            loginLink.href = `login.html${roomQuery}`;
+            registerLink.href = `register.html${roomQuery}`;
+            authGreeting.textContent = "Your room selection is saved. Sign in to continue.";
+            authGreeting.hidden = false;
+        }
+
+        async function initializeHome() {
+            try {
+                const response = await fetch(`${API_URL}/api/auth/me`, {
+                    credentials: "include"
+                });
+                if (!response.ok) throw new Error("Could not verify your login session.");
+                const result = await response.json();
+
+                if (!result.authenticated || !result.user) return;
+
+                const name = result.user.full_name || "guest";
+                authGreeting.textContent = `Welcome, ${name}! You are now logged in.`;
+                authGreeting.hidden = false;
+                document.getElementById("accountWelcome").textContent = `Welcome, ${name}`;
+                document.getElementById("accountWelcome").hidden = false;
+                loginLink.hidden = true;
+                registerLink.hidden = true;
+                document.getElementById("logoutLink").hidden = false;
+
+                if (validRoomId) {
+                    window.location.replace(`booking.html?room_id=${encodeURIComponent(roomId)}`);
+                }
+            } catch (error) {
+                console.error("Could not load login status:", error);
+            }
+        }
+
+        document.getElementById("logoutLink").addEventListener("click", async event => {
+            event.preventDefault();
+            try {
+                const response = await fetch(`${API_URL}/api/auth/logout`, {
+                    method: "POST",
+                    credentials: "include"
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "Could not log out.");
+                }
+                window.location.replace("index.html");
+            } catch (error) {
+                authGreeting.textContent = error.message;
+                authGreeting.hidden = false;
+                console.error("Logout failed:", error);
+            }
+        });
+
+        initializeHome();
+    </script>
+</body>
+</html>

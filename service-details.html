@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08233c">
+    <meta name="description" content="Explore hotel service details, photos and availability.">
+    <title>Service Details | Hotel Guest Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="service-detail-page">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Hotel Guest Management System home">
+            <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M7 43V15l9-5v33M16 43V6l16-4v41M32 43V17l9 5v21M3 43h42M13 16h-2m2 6h-2m2 6h-2m2 6h-2m11-26h3m-3 7h3m-3 7h3m-3 7h3m-3 7h3m11-12h2m-2 7h2m-2 7h2" />
+            </svg>
+            <span>HOTEL GUEST <strong>MANAGEMENT SYSTEM</strong></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html"><span aria-hidden="true">⌂</span> Home</a>
+            <a href="about.html"><span aria-hidden="true">ⓘ</span> About</a>
+            <a href="rooms.html"><span aria-hidden="true">▰</span> Rooms</a>
+            <a class="active" href="services.html" aria-current="page"><span aria-hidden="true">✦</span> Services</a>
+            <a href="guests.html"><span aria-hidden="true">♟</span> Guests</a>
+            <a href="form.html"><span aria-hidden="true">＋</span> Register Guest</a>
+            <a href="booking.html"><span aria-hidden="true">▦</span> Room Booking</a>
+            <a href="contact.html"><span aria-hidden="true">✉</span> Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <nav class="service-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a><span aria-hidden="true">›</span>
+            <a href="services.html">Services</a><span aria-hidden="true">›</span>
+            <span id="serviceBreadcrumbCurrent">Details</span>
+        </nav>
+
+        <section class="service-detail-hero" aria-labelledby="serviceDetailTitle">
+            <div class="service-detail-copy">
+                <p class="hotel-services-kicker">HOTEL SERVICES</p>
+                <h1 id="serviceDetailTitle">Service Details</h1>
+                <p id="serviceDetailDescription"></p>
+                <a class="hotel-services-button" id="serviceDetailPrimaryAction" href="services.html">Explore Services <span aria-hidden="true">→</span></a>
+            </div>
+            <img id="serviceDetailImage" src="images/hotel-lobby.png" alt="">
+        </section>
+
+        <div class="service-detail-content">
+            <section class="service-detail-information" aria-labelledby="serviceFeatureHeading">
+                <div>
+                    <p class="hotel-services-kicker">MADE FOR YOUR STAY</p>
+                    <h2 id="serviceFeatureHeading">Service details</h2>
+                    <ul id="serviceFeatureList"></ul>
+                </div>
+                <aside class="service-availability" id="serviceAvailability" hidden>
+                    <h2 id="serviceAvailabilityHeading">Hours &amp; availability</h2>
+                    <p id="serviceAvailabilityText"></p>
+                </aside>
+            </section>
+
+            <section class="service-gallery-section" id="serviceGallerySection" aria-labelledby="serviceGalleryHeading" hidden>
+                <div class="service-section-heading">
+                    <p class="hotel-services-kicker">A CLOSER LOOK</p>
+                    <h2 id="serviceGalleryHeading">Photo Gallery</h2>
+                </div>
+                <div class="service-gallery-grid" id="serviceGallery"></div>
+            </section>
+
+            <section class="restaurant-menu service-restaurant-menu" id="restaurant-menu" aria-labelledby="restaurant-menu-title" hidden>
+                <div class="restaurant-menu-heading">
+                    <p class="reference-kicker">OUR RESTAURANT</p>
+                    <h2 id="restaurant-menu-title">Good food, your choice</h2>
+                    <p>Browse our sample food and drink menu. Prices are in RWF; set a quantity for each item to build your order.</p>
+                </div>
+                <div class="restaurant-menu-layout">
+                    <img class="restaurant-menu-image" src="images/services/restaurant-dining.jpg" alt="A freshly prepared restaurant meal">
+                    <form id="restaurantOrderForm" class="restaurant-order-form">
+                        <div class="restaurant-menu-groups">
+                            <fieldset class="restaurant-menu-category">
+                                <legend>Food</legend>
+                                <label class="restaurant-menu-item">
+                                    <span class="restaurant-menu-item-name"><strong>Chicken brochettes</strong><small>Grilled chicken skewers with a side</small></span>
+                                    <span class="restaurant-menu-item-price">8,000 RWF</span>
+                                    <select name="chicken-brochettes" data-name="Chicken brochettes" data-price="8000" aria-label="Quantity of chicken brochettes">
+                                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                                    </select>
+                                </label>
+                                <label class="restaurant-menu-item">
+                                    <span class="restaurant-menu-item-name"><strong>Grilled tilapia</strong><small>Fresh fish served with vegetables</small></span>
+                                    <span class="restaurant-menu-item-price">12,000 RWF</span>
+                                    <select name="grilled-tilapia" data-name="Grilled tilapia" data-price="12000" aria-label="Quantity of grilled tilapia">
+                                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                                    </select>
+                                </label>
+                                <label class="restaurant-menu-item">
+                                    <span class="restaurant-menu-item-name"><strong>Isombe &amp; rice</strong><small>Traditional cassava leaves with rice</small></span>
+                                    <span class="restaurant-menu-item-price">6,000 RWF</span>
+                                    <select name="isombe-rice" data-name="Isombe and rice" data-price="6000" aria-label="Quantity of Isombe and rice">
+                                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                                    </select>
+                                </label>
+                                <label class="restaurant-menu-item">
+                                    <span class="restaurant-menu-item-name"><strong>Vegetable burger</strong><small>Served with crispy fries</small></span>
+                                    <span class="restaurant-menu-item-price">9,000 RWF</span>
+                                    <select name="vegetable-burger" data-name="Vegetable burger" data-price="9000" aria-label="Quantity of vegetable burgers">
+                                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                                    </select>
+                                </label>
+                            </fieldset>
+                            <fieldset class="restaurant-menu-category">
+                                <legend>Drinks</legend>
+                                <label class="restaurant-menu-item">
+                                    <span class="restaurant-menu-item-name"><strong>Passion fruit juice</strong><small>Freshly squeezed</small></span>
+                                    <span class="restaurant-menu-item-price">3,000 RWF</span>
+                                    <select name="passion-fruit-juice" data-name="Passion fruit juice" data-price="3000" aria-label="Quantity of passion fruit juice">
+                                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                                    </select>
+                                </label>
+                                <label class="restaurant-menu-item">
+                                    <span class="restaurant-menu-item-name"><strong>Rwandan coffee</strong><small>Locally sourced and freshly brewed</small></span>
+                                    <span class="restaurant-menu-item-price">2,500 RWF</span>
+                                    <select name="rwandan-coffee" data-name="Rwandan coffee" data-price="2500" aria-label="Quantity of Rwandan coffee">
+                                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                                    </select>
+                                </label>
+                                <label class="restaurant-menu-item">
+                                    <span class="restaurant-menu-item-name"><strong>Soft drink</strong><small>Chilled assorted flavors</small></span>
+                                    <span class="restaurant-menu-item-price">2,000 RWF</span>
+                                    <select name="soft-drink" data-name="Soft drink" data-price="2000" aria-label="Quantity of soft drinks">
+                                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                                    </select>
+                                </label>
+                                <label class="restaurant-menu-item">
+                                    <span class="restaurant-menu-item-name"><strong>Bottled water</strong><small>Still drinking water</small></span>
+                                    <span class="restaurant-menu-item-price">1,000 RWF</span>
+                                    <select name="bottled-water" data-name="Bottled water" data-price="1000" aria-label="Quantity of bottled water">
+                                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                                    </select>
+                                </label>
+                            </fieldset>
+                        </div>
+                        <div class="restaurant-order-summary">
+                            <label class="restaurant-order-field">
+                                <span>Guest name *</span>
+                                <input type="text" name="guest_name" autocomplete="name" required>
+                            </label>
+                            <label class="restaurant-order-field">
+                                <span>Room number</span>
+                                <input type="text" name="room_number" autocomplete="off">
+                            </label>
+                            <label class="restaurant-order-field">
+                                <span>Phone number</span>
+                                <input type="tel" name="phone" autocomplete="tel">
+                            </label>
+                            <label class="restaurant-order-field">
+                                <span>Special instructions</span>
+                                <textarea name="special_instructions" rows="3" placeholder="Dietary needs or delivery notes (optional)"></textarea>
+                            </label>
+                            <p id="restaurantOrderSummary" role="status" aria-live="polite">No items selected yet.</p>
+                            <p class="restaurant-order-total">Estimated total <strong id="restaurantOrderTotal">0 RWF</strong></p>
+                            <button class="reference-button" type="submit">Send order request <span aria-hidden="true">→</span></button>
+                            <small>Your order will be saved and sent to the hotel team for handling.</small>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="service-detail-contact" aria-labelledby="serviceContactHeading">
+                <div>
+                    <p class="hotel-services-kicker">HERE TO HELP</p>
+                    <h2 id="serviceContactHeading">Make an inquiry</h2>
+                    <p>Contact the hotel to confirm current availability, opening hours, rates and arrangements.</p>
+                </div>
+                <a class="hotel-services-button" id="serviceRequestAction" href="contact.html">Contact Us <span aria-hidden="true">→</span></a>
+            </section>
+
+            <section class="guest-service-request" id="guestServiceRequest" aria-labelledby="guestServiceRequestHeading">
+                <div class="guest-service-request-heading">
+                    <p class="hotel-services-kicker">REQUEST THIS SERVICE</p>
+                    <h2 id="guestServiceRequestHeading">Send a service request</h2>
+                    <p>Share your room and preferred timing. The hotel team will confirm availability.</p>
+                </div>
+                <form id="guestServiceRequestForm" class="guest-service-request-form">
+                    <input type="hidden" id="requestedServiceType" name="service_type">
+                    <label>
+                        <span>Guest name *</span>
+                        <input type="text" name="guest_name" autocomplete="name" required>
+                    </label>
+                    <label>
+                        <span>Room number</span>
+                        <input type="text" name="room_number" autocomplete="off" placeholder="e.g. 204">
+                    </label>
+                    <label>
+                        <span>Phone number</span>
+                        <input type="tel" name="phone" autocomplete="tel" placeholder="Optional">
+                    </label>
+                    <label>
+                        <span id="preferredTimeLabel">Preferred date or time</span>
+                        <input type="text" id="preferredTime" name="preferred_time" placeholder="Optional">
+                    </label>
+                    <label class="guest-service-request-details">
+                        <span id="requestDetailsLabel">Request details *</span>
+                        <textarea id="requestDetails" name="request_details" rows="5" required></textarea>
+                    </label>
+                    <button class="hotel-services-button" type="submit">Submit request <span aria-hidden="true">→</span></button>
+                    <p id="guestServiceRequestMessage" class="guest-service-request-message" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="index.html" aria-label="Hotel Guest Management System home">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M7 43V15l9-5v33M16 43V6l16-4v41M32 43V17l9 5v21M3 43h42" />
+            </svg>
+        </a>
+        <p>&copy; 2026 Hotel Guest Management System. Thoughtfully welcoming guests.</p>
+    </footer>
+
+    <script>
+        const API_HOST = window.location.hostname || "localhost";
+        const API_URL = `http://${API_HOST}:3000`;
+        const serviceCatalog = {
+            accommodation: {
+                title: "Accommodation",
+                description: "Find a comfortable room for a solo visit, a family trip or a longer stay.",
+                image: "images/hotel-room-banner.jpg",
+                imageAlt: "A comfortable hotel guest room",
+                featureHeading: "Room options",
+                features: ["Single Rooms", "Twin Rooms", "Triple Rooms", "Family Rooms", "Deluxe Rooms", "Suites"],
+                actionLabel: "Explore Rooms",
+                actionHref: "rooms.html",
+                requestLabel: "Book a Room",
+                requestHref: "booking.html"
+            },
+            "restaurant-dining": {
+                title: "Restaurant & Dining",
+                description: "Enjoy restaurant dining, meals throughout the day, refreshments and special dietary options.",
+                image: "images/services/restaurant-dining.jpg",
+                imageAlt: "A freshly prepared meal served in a restaurant",
+                featureHeading: "Dining options",
+                features: ["Restaurant dining", "Breakfast, lunch and dinner", "Bar and refreshments", "Special meals and dietary requests", "Outdoor dining options"],
+                availability: "Restaurant opening hours can vary. Please contact the hotel for current hours and menu availability.",
+                galleryHeading: "Restaurant & food gallery",
+                gallery: [
+                    ["images/services/restaurant-dining.jpg", "A server presenting a freshly prepared dish", "Restaurant dining"],
+                    ["images/services/room-service.jpg", "A selection of freshly prepared dishes", "Food & refreshments"]
+                ],
+                actionLabel: "Browse the Menu",
+                actionHref: "#restaurant-menu",
+                requestLabel: "Ask About Dining",
+                requestHref: "mailto:america@gmail.com?subject=Restaurant%20Inquiry",
+                showMenu: true
+            },
+            "room-service": {
+                title: "Room Service",
+                description: "Enjoy food and refreshments in the comfort and privacy of your room.",
+                image: "images/services/room-service.jpg",
+                imageAlt: "Fresh food prepared for in-room dining",
+                featureHeading: "In-room dining",
+                features: ["Choose from available food and drink options", "Ask about special dietary requests", "Contact the hotel to arrange in-room service"],
+                availability: "Please contact reception to confirm room-service hours and current menu options.",
+                actionLabel: "View Dining Menu",
+                actionHref: "service-details.html?service=restaurant-dining",
+                requestLabel: "Ask About Room Service",
+                requestHref: "mailto:america@gmail.com?subject=Room%20Service%20Inquiry"
+            },
+            "gym-fitness": {
+                title: "Gym & Fitness",
+                description: "Keep active during your stay with access to fitness facilities and equipment.",
+                image: "images/services/gym-fitness.jpg",
+                imageAlt: "Fitness equipment in a gym",
+                featureHeading: "Fitness facilities",
+                features: ["Gym and fitness center", "Fitness equipment", "Ask about guest access and current facilities"],
+                availability: "Opening hours and guest access arrangements may vary. Please check with reception before visiting.",
+                galleryHeading: "Fitness facilities",
+                gallery: [
+                    ["images/services/gym-fitness.jpg", "Weights and fitness machines in a gym", "Fitness area"],
+                    ["images/services/gym-equipment.jpg", "A guest using free weights", "Fitness equipment"]
+                ],
+                actionLabel: "Ask About Gym Access",
+                actionHref: "mailto:america@gmail.com?subject=Gym%20Access%20Inquiry",
+                requestLabel: "Contact the Hotel",
+                requestHref: "contact.html"
+            },
+            "spa-relaxation": {
+                title: "Spa & Relaxation",
+                description: "Take time to unwind with massage, spa and relaxation options during your visit.",
+                image: "images/services/spa-relaxation.jpg",
+                imageAlt: "Spa products and flowers arranged for a relaxing treatment",
+                featureHeading: "Wellness options",
+                features: ["Massage and spa treatments", "Sauna and steam room options", "Relaxation area", "Ask about appointments and current treatments"],
+                availability: "Treatment availability, appointment times and rates should be confirmed with the hotel.",
+                galleryHeading: "Treatments and relaxation",
+                gallery: [
+                    ["images/services/spa-relaxation.jpg", "Spa products and flowers arranged for a relaxing treatment", "Relaxation setting"],
+                    ["images/services/spa-treatment.jpg", "A massage treatment in progress", "Massage treatment"]
+                ],
+                actionLabel: "Ask About Treatments",
+                actionHref: "mailto:america@gmail.com?subject=Spa%20Treatment%20Inquiry",
+                requestLabel: "Contact the Hotel",
+                requestHref: "contact.html"
+            },
+            "outdoor-recreation": {
+                title: "Outdoor Recreation",
+                description: "Enjoy time outdoors with garden spaces, seating and recreation options.",
+                image: "images/services/outdoor-recreation.jpg",
+                imageAlt: "A shaded garden path with a bench",
+                featureHeading: "Outdoor spaces",
+                features: ["Garden and outdoor relaxation", "Outdoor seating and dining", "Swimming pool and recreation area", "Outdoor events and recreational activities", "Ask about family and children's activities"],
+                galleryHeading: "Outdoor spaces",
+                gallery: [
+                    ["images/services/outdoor-recreation.jpg", "A leafy garden path and bench", "Garden"],
+                    ["images/services/pool-recreation.jpg", "A swimming pool beside a landscaped outdoor area", "Pool & recreation"],
+                    ["images/services/outdoor-event.jpg", "Guests dining in a covered outdoor area", "Outdoor gathering"]
+                ],
+                actionLabel: "Ask About Recreation",
+                actionHref: "mailto:america@gmail.com?subject=Outdoor%20Recreation%20Inquiry",
+                requestLabel: "Contact the Hotel",
+                requestHref: "contact.html"
+            },
+            "events-conferences": {
+                title: "Events & Conferences",
+                description: "Create memorable events in a comfortable and professionally equipped environment at Royal Haven Hotel.",
+                image: "images/services/conference-hall.jpg",
+                imageAlt: "A large event hall arranged with banquet seating",
+                featureHeading: "Facilities available",
+                features: ["Conference seating", "Tables and chairs", "Projector and screen", "Sound system", "Wi-Fi", "Catering", "Decoration arrangements", "Parking", "Restrooms"],
+                galleryHeading: "Venue Gallery",
+                gallery: [
+                    ["images/services/conference-hall.jpg", "A spacious hall arranged for a formal event", "Conference hall"],
+                    ["images/services/wedding-event.jpg", "Guests celebrating at a wedding reception", "Wedding / event setup"],
+                    ["images/services/meeting-room.jpg", "A meeting table in a bright conference room", "Meeting room"],
+                    ["images/services/banquet-setup.jpg", "A decorated event table prepared for guests", "Banquet setup"],
+                    ["images/services/outdoor-event.jpg", "A group dining together in an outdoor event area", "Outdoor event area"],
+                    ["images/services/stage-presentation.jpg", "A speaker presenting on stage to an audience", "Stage / presentation area"]
+                ],
+                actionLabel: "Request Event Booking",
+                actionHref: "mailto:america@gmail.com?subject=Request%20Event%20Booking",
+                requestLabel: "Request Event Booking",
+                requestHref: "mailto:america@gmail.com?subject=Request%20Event%20Booking"
+            },
+            "transport-parking": {
+                title: "Transport & Parking",
+                description: "Ask the hotel team about parking and transport arrangements for your visit.",
+                image: "images/services/transport-parking.jpg",
+                imageAlt: "Cars parked in a secure indoor parking area",
+                featureHeading: "Transport options",
+                features: ["Secure parking", "Airport transfers", "Car hire and transport arrangements", "Taxi assistance"],
+                availability: "Please contact the hotel in advance to confirm parking and transport availability, routes and rates.",
+                actionLabel: "Arrange Transportation",
+                actionHref: "mailto:america@gmail.com?subject=Transport%20Inquiry",
+                requestLabel: "Contact the Hotel",
+                requestHref: "contact.html"
+            },
+            housekeeping: {
+                title: "Housekeeping",
+                description: "Our guest services team can help with room care and practical needs during your stay.",
+                image: "images/services/housekeeping.jpg",
+                imageAlt: "A housekeeper cleaning a room window",
+                featureHeading: "Guest services",
+                features: ["Housekeeping", "Laundry and dry cleaning", "Luggage storage", "Concierge and guest assistance", "Wake-up service", "Room maintenance", "24/7 reception"],
+                actionLabel: "Ask for Guest Assistance",
+                actionHref: "mailto:america@gmail.com?subject=Guest%20Service%20Inquiry",
+                requestLabel: "Contact the Hotel",
+                requestHref: "contact.html"
+            },
+            laundry: {
+                title: "Laundry",
+                description: "Request washing, ironing and dry-cleaning assistance for your clothing.",
+                image: "images/services/housekeeping.jpg",
+                imageAlt: "Laundry and housekeeping assistance",
+                featureHeading: "Laundry services",
+                features: ["Washing", "Ironing", "Dry cleaning", "Clothing collection and return", "Ask about rates and turnaround time"],
+                availability: "Laundry collection times and service turnaround vary. Please provide your preferred collection time.",
+                actionLabel: "Request Laundry",
+                actionHref: "#guestServiceRequest",
+                requestLabel: "Request Laundry",
+                requestHref: "#guestServiceRequest"
+            },
+            maintenance: {
+                title: "Maintenance",
+                description: "Report a room problem or equipment issue and ask for maintenance assistance.",
+                image: "images/hotel-room-banner.jpg",
+                imageAlt: "A well-maintained hotel guest room",
+                featureHeading: "Room support",
+                features: ["Electrical or lighting issues", "Plumbing and bathroom problems", "Air conditioning or heating", "Furniture and fixtures", "Television and connectivity problems"],
+                availability: "Urgent safety concerns should be reported directly to reception.",
+                actionLabel: "Report a Problem",
+                actionHref: "#guestServiceRequest",
+                requestLabel: "Report a Problem",
+                requestHref: "#guestServiceRequest"
+            },
+            "other-services": {
+                title: "Other Services",
+                description: "Request additional hotel assistance or tell us what would make your stay more comfortable.",
+                image: "images/hotel-lobby.png",
+                imageAlt: "Hotel reception and guest assistance",
+                featureHeading: "Additional assistance",
+                features: ["Special guest requests", "Luggage assistance", "Local information", "Wake-up calls", "Concierge arrangements"],
+                actionLabel: "Request Assistance",
+                actionHref: "#guestServiceRequest",
+                requestLabel: "Request Assistance",
+                requestHref: "#guestServiceRequest"
+            },
+            "wifi-connectivity": {
+                title: "Wi-Fi & Connectivity",
+                description: "Stay connected during your visit with Wi-Fi and internet access.",
+                image: "images/services/wifi-connectivity.jpg",
+                imageAlt: "A laptop set up on a desk",
+                featureHeading: "Connectivity & safety",
+                features: ["Wi-Fi and internet access", "Ask staff for connection assistance", "24/7 security", "CCTV monitoring", "Fire safety", "Emergency assistance"],
+                actionLabel: "Ask About Wi-Fi",
+                actionHref: "mailto:america@gmail.com?subject=Wi-Fi%20Inquiry",
+                requestLabel: "Contact the Hotel",
+                requestHref: "contact.html"
+            }
+        };
+
+        const serviceKey = new URLSearchParams(window.location.search).get("service");
+        const service = serviceCatalog[serviceKey];
+
+        if (!service) {
+            window.location.replace("services.html");
+        } else {
+            document.title = `${service.title} | Hotel Guest Management System`;
+            document.querySelector('meta[name="description"]').content = service.description;
+            document.getElementById("serviceBreadcrumbCurrent").textContent = service.title;
+            document.getElementById("serviceDetailTitle").textContent = service.title;
+            document.getElementById("serviceDetailDescription").textContent = service.description;
+            document.getElementById("requestedServiceType").value = service.title;
+            document.getElementById("requestDetailsLabel").textContent =
+                serviceKey === "maintenance"
+                    ? "Problem details *"
+                    : serviceKey === "laundry"
+                        ? "Laundry items and instructions *"
+                        : `${service.title} request details *`;
+            document.getElementById("requestDetails").placeholder =
+                serviceKey === "maintenance"
+                    ? "Describe the problem and where it is in the room"
+                    : serviceKey === "laundry"
+                        ? "List items and any washing or ironing instructions"
+                        : "Tell us what you need";
+
+            const heroImage = document.getElementById("serviceDetailImage");
+            heroImage.src = service.image;
+            heroImage.alt = service.imageAlt;
+
+            const primaryAction = document.getElementById("serviceDetailPrimaryAction");
+            primaryAction.href = service.actionHref;
+            primaryAction.firstChild.textContent = service.actionLabel;
+
+            document.getElementById("serviceFeatureHeading").textContent = service.featureHeading;
+            const featureList = document.getElementById("serviceFeatureList");
+            service.features.forEach(feature => {
+                const item = document.createElement("li");
+                item.textContent = feature;
+                featureList.appendChild(item);
+            });
+
+            if (service.availability) {
+                document.getElementById("serviceAvailability").hidden = false;
+                document.getElementById("serviceAvailabilityText").textContent = service.availability;
+            }
+
+            if (service.gallery && service.gallery.length) {
+                document.getElementById("serviceGallerySection").hidden = false;
+                document.getElementById("serviceGalleryHeading").textContent = service.galleryHeading;
+                const gallery = document.getElementById("serviceGallery");
+                service.gallery.forEach(([src, alt, caption]) => {
+                    const figure = document.createElement("figure");
+                    const image = document.createElement("img");
+                    const figcaption = document.createElement("figcaption");
+                    image.src = src;
+                    image.alt = alt;
+                    image.loading = "lazy";
+                    figcaption.textContent = caption;
+                    figure.append(image, figcaption);
+                    gallery.appendChild(figure);
+                });
+            }
+
+            if (service.showMenu) {
+                document.getElementById("restaurant-menu").hidden = false;
+                document.getElementById("serviceContactHeading").textContent = "Need a table or special meal?";
+            }
+
+            const requestAction = document.getElementById("serviceRequestAction");
+            requestAction.href = service.requestHref;
+            requestAction.firstChild.textContent = service.requestLabel;
+        }
+
+        const restaurantOrderForm = document.getElementById("restaurantOrderForm");
+        const restaurantOrderSummary = document.getElementById("restaurantOrderSummary");
+        const restaurantOrderTotal = document.getElementById("restaurantOrderTotal");
+        const guestServiceRequestForm = document.getElementById("guestServiceRequestForm");
+        const guestServiceRequestMessage = document.getElementById("guestServiceRequestMessage");
+
+        guestServiceRequestForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            const submitButton = guestServiceRequestForm.querySelector('button[type="submit"]');
+            const formData = new FormData(guestServiceRequestForm);
+            submitButton.disabled = true;
+            guestServiceRequestMessage.textContent = "Sending your request...";
+            guestServiceRequestMessage.className = "guest-service-request-message";
+
+            try {
+                const response = await fetch(`${API_URL}/api/service-requests`, {
+                    method: "POST",
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        guest_name: formData.get("guest_name"),
+                        room_number: formData.get("room_number"),
+                        phone: formData.get("phone"),
+                        service_type: formData.get("service_type"),
+                        request_details: formData.get("request_details"),
+                        preferred_time: formData.get("preferred_time")
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok || result.success !== true) {
+                    throw new Error(result.message || "Your request could not be submitted.");
+                }
+                guestServiceRequestMessage.textContent = result.message;
+                guestServiceRequestMessage.className = "guest-service-request-message is-success";
+                guestServiceRequestForm.reset();
+                document.getElementById("requestedServiceType").value =
+                    document.getElementById("serviceDetailTitle").textContent;
+            } catch (error) {
+                guestServiceRequestMessage.textContent = error.message;
+                guestServiceRequestMessage.className = "guest-service-request-message is-error";
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+        function getRestaurantOrder() {
+            return Array.from(restaurantOrderForm.querySelectorAll("select"))
+                .filter(select => Number(select.value) > 0)
+                .map(select => ({
+                    name: select.dataset.name,
+                    quantity: Number(select.value),
+                    price: Number(select.dataset.price)
+                }));
+        }
+
+        function updateRestaurantOrderSummary() {
+            const items = getRestaurantOrder();
+            const total = items.reduce((sum, item) => sum + item.quantity * item.price, 0);
+            restaurantOrderTotal.textContent = `${total.toLocaleString()} RWF`;
+            restaurantOrderSummary.textContent = items.length
+                ? `${items.map(item => `${item.quantity} × ${item.name}`).join(", ")} selected.`
+                : "No items selected yet.";
+        }
+
+        restaurantOrderForm.addEventListener("change", updateRestaurantOrderSummary);
+        restaurantOrderForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            const items = getRestaurantOrder();
+            if (!items.length) {
+                restaurantOrderSummary.textContent = "Choose at least one food or drink item first.";
+                return;
+            }
+
+            const total = items.reduce((sum, item) => sum + item.quantity * item.price, 0);
+            const formData = new FormData(restaurantOrderForm);
+            const submitButton = restaurantOrderForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+
+            try {
+                const response = await fetch(`${API_URL}/api/food-orders`, {
+                    method: "POST",
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        guest_name: formData.get("guest_name"),
+                        room_number: formData.get("room_number"),
+                        phone: formData.get("phone"),
+                        service_type: "Restaurant & Dining",
+                        order_items: items,
+                        estimated_total: total,
+                        special_instructions: formData.get("special_instructions")
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok || result.success !== true) {
+                    throw new Error(result.message || "The order could not be submitted.");
+                }
+                restaurantOrderSummary.textContent = result.message;
+                restaurantOrderSummary.className = "is-success";
+                restaurantOrderForm.querySelectorAll("select").forEach(select => {
+                    select.value = "0";
+                });
+                restaurantOrderTotal.textContent = "0 RWF";
+            } catch (error) {
+                restaurantOrderSummary.textContent = error.message;
+                restaurantOrderSummary.className = "is-error";
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

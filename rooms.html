@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08233c">
+    <meta name="description" content="Explore our hotel rooms and suites, check availability and book your stay.">
+    <title>Rooms & Suites | Hotel Guest Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --navy: #08233c;
+            --navy-light: #123b5c;
+            --gold: #c69b52;
+            --gold-light: #e4c58e;
+            --cream: #f7f5f0;
+            --white: #ffffff;
+            --text: #263747;
+            --muted: #718092;
+            --border: #e6e9ed;
+            --green: #16845b;
+            --red: #bd4141;
+            --shadow: 0 12px 35px rgba(8, 35, 60, .08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fbfbfa;
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .rooms-header {
+            background: var(--navy);
+            color: white;
+            position: relative;
+            z-index: 5;
+        }
+
+        .rooms-nav {
+            max-width: 1200px;
+            margin: auto;
+            min-height: 78px;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            color: white;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: .5px;
+        }
+
+        .brand span {
+            color: var(--gold-light);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #e8edf2;
+            font-size: 14px;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold-light);
+        }
+
+        .nav-book {
+            background: var(--gold);
+            color: var(--navy) !important;
+            padding: 11px 19px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+
+        .rooms-hero {
+            min-height: 340px;
+            background:
+                linear-gradient(90deg, rgba(5, 24, 41, .88), rgba(5, 24, 41, .35)),
+                url("images/hotel-room-banner.jpg") center 48% / cover no-repeat;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: auto;
+            padding: 65px 24px;
+            color: white;
+        }
+
+        .eyebrow {
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .hero-content h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(36px, 5vw, 57px);
+            font-weight: 500;
+            margin: 15px 0;
+        }
+
+        .hero-content p {
+            max-width: 590px;
+            color: #e8edf2;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .rooms-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 24px 75px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: -5px;
+            margin-bottom: 55px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 750;
+            color: var(--navy);
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            color: var(--navy);
+            font-size: 34px;
+            font-weight: 500;
+            margin: 0 0 9px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .gold-line {
+            width: 55px;
+            height: 3px;
+            background: var(--gold);
+            margin: 15px 0;
+        }
+
+        .room-filters {
+            display: grid;
+            grid-template-columns: 1.2fr 1.2fr 1.2fr;
+            gap: 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .filter-field label,
+        .admin-field label {
+            display: block;
+            color: var(--navy);
+            font-weight: 650;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .filter-field select,
+        .admin-field input,
+        .admin-field select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce1e6;
+            border-radius: 6px;
+            background: white;
+            color: var(--text);
+            outline: none;
+        }
+
+        .filter-field select:focus,
+        .admin-field input:focus,
+        .admin-field select:focus {
+            border-color: var(--gold);
+        }
+
+        .room-results {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .room-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            overflow: hidden;
+            box-shadow: 0 7px 22px rgba(8, 35, 60, .055);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .room-card-image {
+            height: 215px;
+            position: relative;
+            overflow: hidden;
+            background: #e8edf0;
+        }
+
+        .room-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .room-card:hover .room-card-image img {
+            transform: scale(1.04);
+        }
+
+        .room-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 7px 12px;
+            border-radius: 30px;
+            background: white;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .room-status.is-available {
+            color: var(--green);
+        }
+
+        .room-status.is-unavailable {
+            color: var(--red);
+        }
+
+        .room-details {
+            padding: 21px;
+        }
+
+        .room-details h3 {
+            color: var(--navy);
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: 500;
+            margin: 0 0 8px;
+        }
+
+        .room-number {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0 0 19px;
+        }
+
+        .room-price {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0 0 18px;
+        }
+
+        .room-price strong {
+            font-size: 21px;
+            color: var(--navy);
+        }
+
+        .room-price span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .room-card-divider {
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 18px;
+        }
+
+        .room-book-button {
+            display: block;
+            text-align: center;
+            width: 100%;
+            padding: 13px;
+            background: var(--navy);
+            color: white;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: background .2s;
+        }
+
+        .room-book-button:hover {
+            background: var(--navy-light);
+        }
+
+        .room-book-button.is-disabled {
+            background: #e8ebee;
+            color: #8b949d;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .rooms-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 35px 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--muted);
+        }
+
+        .rooms-error {
+            color: var(--red);
+        }
+
+        .retry-button,
+        .room-admin-button {
+            border: none;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 11px 18px;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .retry-button {
+            margin: 18px auto;
+            display: block;
+        }
+
+        .retry-button[hidden] {
+            display: none;
+        }
+
+        .next-stay {
+            margin-top: 65px;
+            padding: 28px;
+            background: #f3f0e9;
+            border-left: 4px solid var(--gold);
+            border-radius: 7px;
+        }
+
+        .next-stay h3 {
+            color: var(--navy);
+            font-family: Georgia, serif;
+            font-size: 23px;
+            margin: 0 0 10px;
+        }
+
+        .next-stay p {
+            color: #647384;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .admin-section {
+            margin-top: 65px;
+        }
+
+        .admin-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .admin-panel summary {
+            padding: 21px 24px;
+            background: var(--navy);
+            color: white;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .admin-content {
+            padding: 25px;
+        }
+
+        .admin-intro {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 0;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .admin-form-grid .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .admin-form-title {
+            color: var(--navy);
+            font-family: Georgia, serif;
+            font-size: 24px;
+            margin: 12px 0 20px;
+        }
+
+        .room-admin-message {
+            font-size: 13px;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .room-admin-message.is-success {
+            color: var(--green);
+        }
+
+        .room-admin-message.is-error {
+            color: var(--red);
+        }
+
+        .admin-room-list {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .admin-room-table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 680px;
+        }
+
+        .admin-room-table th,
+        .admin-room-table td {
+            padding: 13px 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .admin-room-table thead th {
+            background: #f3f5f7;
+            color: var(--navy);
+        }
+
+        .admin-room-control {
+            width: 100%;
+            min-width: 105px;
+            padding: 9px;
+            border: 1px solid #dce1e6;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .room-admin-button {
+            padding: 9px 15px;
+        }
+
+        .admin-filter {
+            max-width: 260px;
+            margin-top: 25px;
+        }
+
+        .rooms-footer {
+            background: var(--navy);
+            color: #dbe3e9;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .rooms-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .room-filters {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .rooms-nav {
+                flex-direction: column;
+                padding: 17px;
+                gap: 15px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .rooms-hero {
+                min-height: 290px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .rooms-grid,
+            .room-filters,
+            .admin-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-form-grid .full-width {
+                grid-column: auto;
+            }
+
+            .rooms-container {
+                padding: 35px 16px 55px;
+            }
+
+            .room-results {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .admin-content {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="rooms-header">
+    <nav class="rooms-nav">
+        <a href="index.html" class="brand">HOTEL <span>GRAND</span></a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="rooms.html" class="active">Rooms & Suites</a>
+            <a href="services.html">Services</a>
+            <a href="booking.html">My Booking</a>
+            <a href="login.html" class="nav-book">Sign In</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <section class="rooms-hero">
+        <div class="hero-content">
+            <span class="eyebrow">Comfort • Elegance • Hospitality</span>
+            <h1>Rooms & Suites</h1>
+            <p>
+                Discover comfortable accommodation designed for relaxation.
+                Explore our rooms, check availability and choose the perfect
+                space for your stay.
+            </p>
+        </div>
+    </section>
+
+    <div class="rooms-container">
+
+        <section class="stats-grid" aria-label="Room statistics">
+
+            <div class="stat-card">
+                <div class="stat-label">Total Rooms</div>
+                <div class="stat-number" id="totalRooms">—</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Available Rooms</div>
+                <div class="stat-number" id="availableRooms">—</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Other Room Statuses</div>
+                <div class="stat-number" id="otherRooms">—</div>
+            </div>
+
+        </section>
+
+        <section id="roomsSection">
+
+            <div class="section-heading">
+                <span class="eyebrow">Find your accommodation</span>
+                <h2>Explore Our Rooms</h2>
+                <div class="gold-line"></div>
+                <p>
+                    Choose from our selection of rooms and suites.
+                    Prices are displayed per night.
+                </p>
+            </div>
+
+            <div class="room-filters">
+
+                <div class="filter-field">
+                    <label for="roomTypeFilter">Room Type</label>
+                    <select id="roomTypeFilter">
+                        <option value="All">All room types</option>
+                        <option value="Single">Single</option>
+                        <option value="Twin">Twin</option>
+                        <option value="Triple">Triple</option>
+                        <option value="Family">Family</option>
+                        <option value="Suite">Suite</option>
+                        <option value="Deluxe">Deluxe</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="roomAvailabilityFilter">Availability</label>
+                    <select id="roomAvailabilityFilter">
+                        <option value="All">All availability</option>
+                        <option value="Available">Available</option>
+                        <option value="Unavailable">Unavailable</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="roomSort">Sort By</label>
+                    <select id="roomSort">
+                        <option value="default">Default order</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="room-results">
+                <span id="roomResultCount">Loading rooms...</span>
+                <span>Live room information from our hotel database</span>
+            </div>
+
+            <div class="rooms-grid" id="roomsGrid" aria-live="polite">
+                <p class="rooms-message">Finding your room...</p>
+            </div>
+
+            <button type="button" class="retry-button" id="roomsRetry" hidden>
+                Try Again
+            </button>
+
+        </section>
+
+        <section class="next-stay" id="nextStay">
+            <h3>Your Next Stay</h3>
+            <div id="nextStayInfo">
+                <p>
+                    To view your personal booking information, please sign in
+                    and visit the Room Booking page.
+                </p>
+            </div>
+        </section>
+
+        <section class="admin-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">Administration</span>
+                <h2>Room Management</h2>
+                <div class="gold-line"></div>
+                <p>Manage hotel room information and availability.</p>
+            </div>
+
+            <details class="admin-panel">
+
+                <summary>Open Administrator Room Management</summary>
+
+                <div class="admin-content">
+
+                    <p class="admin-intro">
+                        Administrator access is required to add rooms or
+                        save changes to existing room records.
+                        <a href="admin-login.html">Sign in as administrator</a>
+                        before making changes.
+                    </p>
+
+                    <h3 class="admin-form-title">Add a New Room</h3>
+
+                    <form id="addRoomForm">
+
+                        <div class="admin-form-grid">
+
+                            <div class="admin-field">
+                                <label for="newRoomNumber">Room Number</label>
+                                <input
+                                    type="text"
+                                    id="newRoomNumber"
+                                    name="room_number"
+                                    placeholder="Example: 107"
+                                    required
+                                >
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="newRoomType">Room Type</label>
+                                <select
+                                    id="newRoomType"
+                                    name="room_type"
+                                    required
+                                >
+                                    <option value="">Select a room type</option>
+                                    <option value="Single">Single</option>
+                                    <option value="Twin">Twin</option>
+                                    <option value="Triple">Triple</option>
+                                    <option value="Family">Family</option>
+                                    <option value="Suite">Suite</option>
+                                    <option value="Deluxe">Deluxe</option>
+                                </select>
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="newRoomPrice">
+                                    Price Per Night (UGX)
+                                </label>
+                                <input
+                                    type="number"
+                                    id="newRoomPrice"
+                                    name="price_per_night"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="Enter room price"
+                                    required
+                                >
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="newRoomStatus">Room Status</label>
+                                <select
+                                    id="newRoomStatus"
+                                    name="status"
+                                    required
+                                >
+                                    <option value="Available">Available</option>
+                                    <option value="Occupied">Occupied</option>
+                                    <option value="Maintenance">Maintenance</option>
+                                </select>
+                            </div>
+
+                            <div class="full-width">
+                                <button
+                                    type="submit"
+                                    class="room-admin-button"
+                                    id="addRoomButton"
+                                >
+                                    Add Room
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                    <div
+                        id="roomAdminMessage"
+                        class="room-admin-message"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                    <h3 class="admin-form-title">Room Inventory</h3>
+
+                    <div class="filter-field admin-filter">
+                        <label for="adminAvailabilityFilter">
+                            Filter Inventory
+                        </label>
+
+                        <select id="adminAvailabilityFilter">
+                            <option value="All">All rooms</option>
+                            <option value="Available">Available</option>
+                            <option value="Unavailable">Unavailable</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-room-list" id="adminRoomList">
+                        <p class="rooms-message">Loading room inventory...</p>
+                    </div>
+
+                </div>
+            </details>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="rooms-footer">
+    <p>&copy; <span id="footerYear"></span> Hotel Grand. All rights reserved.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const API_HOST = window.location.hostname || "localhost";
+    const API_URL = `http://${API_HOST}:3000`;
+
+    const roomTypes = ["Single", "Twin", "Triple", "Family", "Suite", "Deluxe"];
+    const roomStatuses = ["Available", "Occupied", "Maintenance"];
+
+    const roomsGrid = document.getElementById("roomsGrid");
+    const roomTypeFilter = document.getElementById("roomTypeFilter");
+    const roomAvailabilityFilter = document.getElementById("roomAvailabilityFilter");
+    const roomSort = document.getElementById("roomSort");
+    const roomsRetry = document.getElementById("roomsRetry");
+
+    const adminRoomList = document.getElementById("adminRoomList");
+    const adminAvailabilityFilter = document.getElementById("adminAvailabilityFilter");
+    const roomAdminMessage = document.getElementById("roomAdminMessage");
+    const addRoomForm = document.getElementById("addRoomForm");
+
+    let allRooms = [];
+
+    document.getElementById("footerYear").textContent =
+        new Date().getFullYear();
+
+    function setText(id, value) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+    }
+
+    function showAdminMessage(message, type = "") {
+        roomAdminMessage.textContent = message;
+        roomAdminMessage.className = "room-admin-message";
+
+        if (type) roomAdminMessage.classList.add(type);
+    }
+
+    function getPrice(room) {
+        const value = room.price_per_night;
+
+        if (value === null || value === undefined || value === "") {
+            return null;
+        }
+
+        const amount = Number(value);
+
+        return Number.isFinite(amount) && amount >= 0
+            ? amount
+            : null;
+    }
+
+    function formatPrice(price) {
+        const amount = getPrice({ price_per_night: price });
+
+        return amount !== null
+            ? `UGX ${amount.toLocaleString("en-UG", {
+                maximumFractionDigits: 0
+            })}`
+            : "Price on request";
+    }
+
+    function isAvailable(room) {
+        return String(room.status || "").toLowerCase() === "available";
+    }
+
+    function makeSelect(options, selectedValue, className) {
+        const select = document.createElement("select");
+        select.className = className;
+
+        options.forEach(value => {
+            select.add(new Option(value, value));
+        });
+
+        select.value = selectedValue;
+
+        return select;
+    }
+
+    function createRoomCard(room) {
+        const available = isAvailable(room);
+        const type = String(room.room_type || "Guest");
+
+        const card = document.createElement("article");
+        card.className = "room-card";
+
+        const imageWrap = document.createElement("div");
+        imageWrap.className = "room-card-image";
+
+        const image = document.createElement("img");
+        image.src = "images/hotel-room-banner.jpg";
+        image.alt = `${type} hotel room`;
+        image.loading = "lazy";
+
+        imageWrap.appendChild(image);
+
+        const status = document.createElement("span");
+        status.className =
+            `room-status ${available ? "is-available" : "is-unavailable"}`;
+
+        status.textContent = available
+            ? "Available now"
+            : room.status || "Unavailable";
+
+        imageWrap.appendChild(status);
+
+        const details = document.createElement("div");
+        details.className = "room-details";
+
+        const title = document.createElement("h3");
+        title.textContent = `${type} Room`;
+
+        const number = document.createElement("p");
+        number.className = "room-number";
+        number.textContent = `Room ${room.room_number}`;
+
+        const price = document.createElement("p");
+        price.className = "room-price";
+
+        const amount = document.createElement("strong");
+        amount.textContent = formatPrice(room.price_per_night);
+
+        const perNight = document.createElement("span");
+        perNight.textContent = "per night";
+
+        price.append(amount, perNight);
+
+        const divider = document.createElement("div");
+        divider.className = "room-card-divider";
+
+        const book = document.createElement("a");
+        book.className =
+            `room-book-button${available ? "" : " is-disabled"}`;
+
+        if (available) {
+            book.textContent = "Book this room";
+            book.href =
+                `login.html?room_id=${encodeURIComponent(room.room_id)}`;
+        } else {
+            book.textContent = "Currently unavailable";
+            book.setAttribute("aria-disabled", "true");
+            book.tabIndex = -1;
+        }
+
+        details.append(title, number, price, divider, book);
+        card.append(imageWrap, details);
+
+        return card;
+    }
+
+    function displayRooms(rooms) {
+        roomsGrid.replaceChildren();
+
+        setText(
+            "roomResultCount",
+            `${rooms.length} ${rooms.length === 1 ? "room" : "rooms"} to explore`
+        );
+
+        if (rooms.length === 0) {
+            const message = document.createElement("p");
+            message.className = "rooms-message";
+
+            message.textContent = allRooms.length
+                ? "No rooms match those filters. Try changing your selection."
+                : "No rooms are listed yet.";
+
+            roomsGrid.appendChild(message);
+            return;
+        }
+
+        rooms.forEach(room => {
+            roomsGrid.appendChild(createRoomCard(room));
+        });
+    }
+
+    function applyRoomFilters() {
+        const selectedType = roomTypeFilter.value;
+        const selectedAvailability = roomAvailabilityFilter.value;
+
+        let rooms = allRooms.filter(room => {
+            const typeMatches =
+                selectedType === "All" ||
+                room.room_type === selectedType;
+
+            const available = isAvailable(room);
+
+            const availabilityMatches =
+                selectedAvailability === "All" ||
+                (selectedAvailability === "Available" && available) ||
+                (selectedAvailability === "Unavailable" && !available);
+
+            return typeMatches && availabilityMatches;
+        });
+
+        if (
+            roomSort.value === "price-low" ||
+            roomSort.value === "price-high"
+        ) {
+            const direction =
+                roomSort.value === "price-low" ? 1 : -1;
+
+            rooms.sort((a, b) => {
+                const priceA = getPrice(a);
+                const priceB = getPrice(b);
+
+                if (priceA === null && priceB === null) return 0;
+                if (priceA === null) return 1;
+                if (priceB === null) return -1;
+
+                return direction * (priceA - priceB);
+            });
+        }
+
+        displayRooms(rooms);
+    }
+
+    function populateRoomTypes() {
+        const currentType = roomTypeFilter.value;
+
+        const existingTypes = [
+            ...new Set(
+                allRooms
+                    .map(room => String(room.room_type || "").trim())
+                    .filter(Boolean)
+            )
+        ].sort();
+
+        roomTypeFilter.replaceChildren(
+            new Option("All room types", "All")
+        );
+
+        existingTypes.forEach(type => {
+            roomTypeFilter.add(new Option(type, type));
+        });
+
+        if (existingTypes.includes(currentType)) {
+            roomTypeFilter.value = currentType;
+        }
+
+        const newRoomType = document.getElementById("newRoomType");
+        const selectedNewType = newRoomType.value;
+
+        const types = [
+            ...new Set([
+                ...roomTypes,
+                ...existingTypes
+            ])
+        ].sort();
+
+        newRoomType.replaceChildren(
+            new Option("Select a room type", "")
+        );
+
+        types.forEach(type => {
+            newRoomType.add(new Option(type, type));
+        });
+
+        if (types.includes(selectedNewType)) {
+            newRoomType.value = selectedNewType;
+        }
+    }
+
+    function displayNextStay() {
+        const nextStayInfo = document.getElementById("nextStayInfo");
+
+        nextStayInfo.replaceChildren();
+
+        const message = document.createElement("p");
+        message.textContent =
+            "To view your personal booking information, please sign in and visit the Room Booking page.";
+
+        nextStayInfo.appendChild(message);
+    }
+
+    function renderAdminRooms() {
+        adminRoomList.replaceChildren();
+
+        const filter = adminAvailabilityFilter.value;
+
+        const rooms = allRooms.filter(room => {
+            const available = isAvailable(room);
+
+            return filter === "All" ||
+                (filter === "Available" && available) ||
+                (filter === "Unavailable" && !available);
+        });
+
+        if (rooms.length === 0) {
+            const message = document.createElement("p");
+            message.className = "rooms-message";
+            message.textContent = "No rooms match this inventory filter.";
+
+            adminRoomList.appendChild(message);
+            return;
+        }
+
+        const tableWrap = document.createElement("div");
+        tableWrap.className = "admin-room-table-wrap";
+
+        const table = document.createElement("table");
+        table.className = "admin-room-table";
+
+        const thead = document.createElement("thead");
+        const headerRow = document.createElement("tr");
+
+        [
+            "Room",
+            "Room type",
+            "Price per night (UGX)",
+            "Status",
+            "Action"
+        ].forEach(label => {
+            const th = document.createElement("th");
+            th.scope = "col";
+            th.textContent = label;
+            headerRow.appendChild(th);
+        });
+
+        thead.appendChild(headerRow);
+
+        const tbody = document.createElement("tbody");
+
+        rooms.forEach(room => {
+            const row = document.createElement("tr");
+
+            const number = document.createElement("th");
+            number.scope = "row";
+            number.textContent = String(room.room_number);
+
+            const typeCell = document.createElement("td");
+
+            const types = [
+                ...new Set([
+                    ...roomTypes,
+                    ...allRooms.map(item => item.room_type)
+                ])
+            ].filter(Boolean).sort();
+
+            const typeSelect = makeSelect(
+                types,
+                room.room_type,
+                "admin-room-control"
+            );
+
+            typeCell.appendChild(typeSelect);
+
+            const priceCell = document.createElement("td");
+
+            const priceInput = document.createElement("input");
+            priceInput.type = "number";
+            priceInput.className = "admin-room-control";
+            priceInput.min = "0";
+            priceInput.step = "0.01";
+            priceInput.value = getPrice(room) ?? "";
+
+            priceCell.appendChild(priceInput);
+
+            const statusCell = document.createElement("td");
+
+            const statusOptions = [
+                ...new Set([
+                    ...roomStatuses,
+                    room.status
+                ].filter(Boolean))
+            ];
+
+            const statusSelect = makeSelect(
+                statusOptions,
+                room.status,
+                "admin-room-control"
+            );
+
+            statusCell.appendChild(statusSelect);
+
+            const actionCell = document.createElement("td");
+
+            const saveButton = document.createElement("button");
+            saveButton.type = "button";
+            saveButton.className =
+                "room-admin-button room-save-button";
+            saveButton.textContent = "Save";
+
+            saveButton.addEventListener("click", () => {
+                updateRoom(
+                    room,
+                    typeSelect.value,
+                    priceInput.value,
+                    statusSelect.value,
+                    saveButton
+                );
+            });
+
+            actionCell.appendChild(saveButton);
+
+            row.append(
+                number,
+                typeCell,
+                priceCell,
+                statusCell,
+                actionCell
+            );
+
+            tbody.appendChild(row);
+        });
+
+        table.append(thead, tbody);
+        tableWrap.appendChild(table);
+        adminRoomList.appendChild(tableWrap);
+    }
+
+    async function sendRoomChange(url, method, data) {
+        const response = await fetch(url, {
+            method,
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify(data)
+        });
+
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error("The server returned an invalid response.");
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                response.status === 401
+                    ? "Administrator sign-in is required. Sign in, then retry saving."
+                    : result.message ||
+                result.error ||
+                "Room changes could not be saved."
+            );
+        }
+
+        return result;
+    }
+
+    async function updateRoom(room, roomType, price, status, button) {
+        if (!room.room_id) {
+            showAdminMessage("Room ID is missing.", "is-error");
+            return;
+        }
+
+        if (
+            price === "" ||
+            !Number.isFinite(Number(price)) ||
+            Number(price) < 0
+        ) {
+            showAdminMessage("Please enter a valid room price.", "is-error");
+            return;
+        }
+
+        button.disabled = true;
+        showAdminMessage("Saving room changes...");
+
+        try {
+            const result = await sendRoomChange(
+                `${API_URL}/api/rooms/${encodeURIComponent(room.room_id)}`,
+                "PUT",
+                {
+                    room_type: roomType,
+                    price_per_night: Number(price),
+                    status: status
+                }
+            );
+
+            showAdminMessage(
+                result.message || "Room updated successfully.",
+                "is-success"
+            );
+
+            await loadRooms();
+
+        } catch (error) {
+            showAdminMessage(error.message, "is-error");
+            console.error("Could not update room:", error);
+
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    async function addRoom(event) {
+        event.preventDefault();
+
+        const button = document.getElementById("addRoomButton");
+        const formData = new FormData(addRoomForm);
+
+        const payload = {
+            room_number: formData.get("room_number"),
+            room_type: formData.get("room_type"),
+            price_per_night: formData.get("price_per_night"),
+            status: formData.get("status")
+        };
+
+        if (
+            !payload.room_number ||
+            !payload.room_type ||
+            payload.price_per_night === null ||
+            payload.price_per_night === "" ||
+            !payload.status
+        ) {
+            showAdminMessage(
+                "Please complete all room details.",
+                "is-error"
+            );
+            return;
+        }
+
+        if (
+            !Number.isFinite(Number(payload.price_per_night)) ||
+            Number(payload.price_per_night) < 0
+        ) {
+            showAdminMessage("Please enter a valid price.", "is-error");
+            return;
+        }
+
+        payload.price_per_night = Number(payload.price_per_night);
+
+        button.disabled = true;
+        showAdminMessage("Adding room...");
+
+        try {
+            const result = await sendRoomChange(
+                `${API_URL}/api/rooms`,
+                "POST",
+                payload
+            );
+
+            showAdminMessage(
+                result.message || "Room added successfully.",
+                "is-success"
+            );
+
+            addRoomForm.reset();
+            await loadRooms();
+
+        } catch (error) {
+            showAdminMessage(error.message, "is-error");
+            console.error("Could not add room:", error);
+
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    async function loadRooms() {
+        roomsRetry.hidden = true;
+        roomsGrid.setAttribute("aria-busy", "true");
+
+        roomsGrid.innerHTML =
+            '<p class="rooms-message">Finding your room...</p>';
+
+        adminRoomList.innerHTML =
+            '<p class="rooms-message">Loading room inventory...</p>';
+
+        try {
+            // Fetch the rooms from the hotel database.
+            const response = await fetch(`${API_URL}/api/rooms`);
+
+            let result;
+
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error("The server returned an invalid response.");
+            }
+
+            // The backend may return a direct array:
+            // [{ room_id: 1, room_number: "101", ... }]
+            //
+            // Or an object containing a rooms array:
+            // { success: true, rooms: [...] }
+
+            const rooms = Array.isArray(result)
+                ? result
+                : result && Array.isArray(result.rooms)
+                    ? result.rooms
+                    : null;
+
+            if (!response.ok || !rooms) {
+                throw new Error(
+                    (result && (result.message || result.error)) ||
+                    "Could not load rooms from the hotel database."
+                );
+            }
+
+            allRooms = rooms;
+
+            const availableCount =
+                allRooms.filter(isAvailable).length;
+
+            setText("totalRooms", allRooms.length);
+            setText("availableRooms", availableCount);
+            setText("otherRooms", allRooms.length - availableCount);
+
+            populateRoomTypes();
+            applyRoomFilters();
+            displayNextStay();
+            renderAdminRooms();
+
+        } catch (error) {
+            console.error("Could not load rooms:", error);
+
+            const message = document.createElement("p");
+            message.className = "rooms-message rooms-error";
+            message.textContent = error.message;
+
+            roomsGrid.replaceChildren(message);
+            adminRoomList.replaceChildren(message.cloneNode(true));
+
+            setText(
+                "roomResultCount",
+                "Room availability couldn't be loaded."
+            );
+
+            setText("totalRooms", "—");
+            setText("availableRooms", "—");
+            setText("otherRooms", "—");
+
+            setText(
+                "nextStayInfo",
+                "Booking information is temporarily unavailable."
+            );
+
+            roomsRetry.hidden = false;
+
+        } finally {
+            roomsGrid.setAttribute("aria-busy", "false");
+        }
+    }
+
+    roomTypeFilter.addEventListener("change", applyRoomFilters);
+    roomAvailabilityFilter.addEventListener("change", applyRoomFilters);
+    roomSort.addEventListener("change", applyRoomFilters);
+    adminAvailabilityFilter.addEventListener("change", renderAdminRooms);
+    addRoomForm.addEventListener("submit", addRoom);
+    roomsRetry.addEventListener("click", loadRooms);
+
+    loadRooms();
+});
+</script>
+
+</body>
+</html>

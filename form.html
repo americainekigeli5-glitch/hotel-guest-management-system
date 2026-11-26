@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Registration - Hotel Guest Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .registration-page {
+            width: min(840px, calc(100% - 40px));
+            margin: 48px auto 64px;
+        }
+
+        .registration-heading {
+            margin-bottom: 24px;
+        }
+
+        .registration-heading h1 {
+            margin: 0 0 8px;
+            color: var(--navy);
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(28px, 5vw, 36px);
+            line-height: 1.2;
+        }
+
+        .registration-heading p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .registration-form {
+            padding: clamp(22px, 5vw, 38px);
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--gold);
+            border-radius: 8px;
+            background: var(--surface);
+            box-shadow: var(--shadow);
+        }
+
+        .registration-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .registration-field {
+            display: grid;
+            align-content: start;
+            gap: 7px;
+        }
+
+        .registration-field label {
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .registration-field input,
+        .registration-field select,
+        .registration-field textarea {
+            width: 100%;
+            min-height: 46px;
+            padding: 11px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #fff;
+            color: var(--ink);
+            font: inherit;
+        }
+
+        .registration-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .registration-field input:focus,
+        .registration-field select:focus,
+        .registration-field textarea:focus {
+            border-color: var(--navy-light);
+            outline: 3px solid rgba(18, 59, 93, 0.14);
+        }
+
+        .registration-submit {
+            min-height: 46px;
+            margin-top: 24px;
+            padding: 0 22px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--navy);
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .registration-submit:hover {
+            background: var(--navy-light);
+        }
+
+        #message {
+            min-height: 24px;
+            margin: 14px 0 0;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .registration-page {
+                margin-top: 32px;
+            }
+
+            .registration-grid {
+                gap: 16px;
+            }
+
+            .registration-submit {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Hotel Guest Management System home">
+            <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M7 43V15l9-5v33M16 43V6l16-4v41M32 43V17l9 5v21M3 43h42M13 16h-2m2 6h-2m2 6h-2m2 6h-2m11-26h3m-3 7h3m-3 7h3m-3 7h3m-3 7h3m11-12h2m-2 7h2m-2 7h2" />
+            </svg>
+            <span>HOTEL GUEST <strong>MANAGEMENT SYSTEM</strong></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html"><span aria-hidden="true">⌂</span> Home</a>
+            <a href="about.html"><span aria-hidden="true">ⓘ</span> About</a>
+            <a href="rooms.html"><span aria-hidden="true">▰</span> Rooms</a>
+            <a href="services.html"><span aria-hidden="true">✦</span> Services</a>
+            <a href="guests.html"><span aria-hidden="true">♟</span> Guests</a>
+            <a class="active" href="form.html" aria-current="page"><span aria-hidden="true">＋</span> Register Guest</a>
+            <a href="booking.html"><span aria-hidden="true">▦</span> Room Booking</a>
+            <a href="contact.html"><span aria-hidden="true">✉</span> Contact</a>
+        </nav>
+    </header>
+
+    <main class="registration-page">
+        <div class="registration-heading">
+            <h1>Guest Registration</h1>
+            <p>Add a guest to the hotel records.</p>
+        </div>
+
+        <form id="guestForm" class="registration-form">
+            <div class="registration-grid">
+                <div class="registration-field">
+                    <label for="full_name">Full Name <span aria-hidden="true">*</span></label>
+                    <input type="text" id="full_name" name="full_name" autocomplete="name" maxlength="120" placeholder="Enter guest's full name" required>
+                </div>
+
+                <div class="registration-field">
+                    <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                    <input type="email" id="email" name="email" autocomplete="email" maxlength="120" placeholder="guest@example.com" required>
+                </div>
+
+                <div class="registration-field">
+                    <label for="gender">Gender <span>(optional)</span></label>
+                    <select id="gender" name="gender">
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="registration-field">
+                    <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="30" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="registration-field">
+                    <label for="address">Address <span>(optional)</span></label>
+                    <textarea id="address" name="address" rows="4" maxlength="500" autocomplete="street-address" placeholder="Enter guest's address"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="registration-submit">Register Guest</button>
+            <p id="message" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Hotel Guest Management System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

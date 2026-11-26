@@ -1,0 +1,842 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08233c">
+
+    <title>Guests | Hotel Guest Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .guest-page {
+            min-height: 100vh;
+            background: #f4f7fb;
+        }
+
+        .guest-container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 40px 25px 60px;
+        }
+
+        .guest-header {
+            margin-bottom: 30px;
+        }
+
+        .guest-header h1 {
+            margin: 0 0 8px;
+            color: #08233c;
+            font-size: 36px;
+        }
+
+        .guest-header p {
+            margin: 0;
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .guest-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .guest-stat-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+            border: 1px solid #e5eaf0;
+        }
+
+        .guest-stat-card span {
+            display: block;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .guest-stat-card strong {
+            display: block;
+            color: #08233c;
+            font-size: 30px;
+        }
+
+        .guest-content {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+            border: 1px solid #e5eaf0;
+        }
+
+        .guest-toolbar {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .guest-search {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .guest-search input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 15px;
+            border: 1px solid #d7dee7;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .guest-search input:focus {
+            border-color: #08233c;
+        }
+
+        .refresh-button {
+            border: none;
+            background: #08233c;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .refresh-button:hover {
+            opacity: 0.9;
+        }
+
+        .refresh-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .guest-count {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .guest-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .guest-table th {
+            background: #08233c;
+            color: #ffffff;
+            padding: 14px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .guest-table td {
+            padding: 14px;
+            border-bottom: 1px solid #e8edf2;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .guest-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .gender-male {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .gender-female {
+            color: #db2777;
+            font-weight: 600;
+        }
+
+        .gender-not-recorded {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .table-message {
+            text-align: center;
+            padding: 30px !important;
+            color: #64748b !important;
+        }
+
+        .guest-note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-left: 4px solid #08233c;
+            color: #475569;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .guest-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .guest-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .guest-container {
+                padding: 25px 15px 40px;
+            }
+
+            .guest-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body class="guest-page">
+
+<header class="site-header reference-header">
+
+    <a class="brand" href="index.html"
+       aria-label="Hotel Guest Management System home">
+
+        <svg class="brand-icon"
+             viewBox="0 0 48 48"
+             aria-hidden="true">
+
+            <path d="M7 43V15l9-5v33M16 43V6l16-4v41M32 43V17l9 5v21M3 43h42M13 16h-2m2 6h-2m2 6h-2m2 6h-2m11-26h3m-3 7h3m-3 7h3m-3 7h3m-3 7h3m11-12h2m-2 7h2m-2 7h2" />
+        </svg>
+
+        <span>
+            HOTEL GUEST
+            <strong>MANAGEMENT SYSTEM</strong>
+            <small>Comfort. Care. Easy Booking.</small>
+        </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="services.html">Services</a>
+        <a class="active" href="guests.html" aria-current="page">Guests</a>
+        <a href="form.html">Register Guest</a>
+        <a href="booking.html">Room Booking</a>
+        <a href="contact.html">Contact</a>
+        <a id="loginLink" href="login.html">Login</a>
+        <a id="registerLink" href="register.html">Register</a>
+
+        <span id="accountWelcome"
+              class="auth-nav-message"
+              hidden></span>
+
+        <a id="logoutLink"
+           href="#"
+           hidden>
+            Logout
+        </a>
+
+    </nav>
+</header>
+
+
+<main>
+
+    <div class="guest-container">
+
+        <section class="guest-header">
+
+            <h1>Guest Overview</h1>
+
+            <p>
+                View and manage all registered hotel guests.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="guest-stats"
+                 aria-label="Guest statistics">
+
+            <div class="guest-stat-card">
+
+                <span>Total Registered Guests</span>
+
+                <strong id="totalGuests">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="guest-stat-card">
+
+                <span>Male Guests</span>
+
+                <strong id="maleGuests">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="guest-stat-card">
+
+                <span>Female Guests</span>
+
+                <strong id="femaleGuests">
+                    0
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- GUEST DIRECTORY -->
+
+        <section class="guest-content">
+
+            <div class="guest-toolbar">
+
+                <div class="guest-search">
+
+                    <input
+                        type="search"
+                        id="guestSearch"
+                        placeholder="Search by name, email or phone..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="refreshButton"
+                    class="refresh-button">
+
+                    Refresh Guests
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="guestCount"
+                class="guest-count">
+
+                Loading guest records...
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="guest-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Full Name</th>
+
+                            <th>Email</th>
+
+                            <th>Phone</th>
+
+                            <th>Gender</th>
+
+                            <th>Address</th>
+
+                            <th>Registered</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="guestTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="table-message">
+
+                                Loading guest records...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="guest-note">
+
+                <strong>Guest records:</strong>
+                All registered guest records are displayed.
+                Gender totals count Male and Female records separately.
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<footer class="reference-footer">
+
+    <span>
+        &copy; 2026 Hotel Guest Management System.
+        All rights reserved.
+    </span>
+
+    <div>
+
+        <a href="tel:0786958487">
+            0786958487
+        </a>
+
+        <a href="mailto:america@gmail.com">
+            america@gmail.com
+        </a>
+
+        <a href="contact.html">
+            Contact
+        </a>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    /*
+     * IMPORTANT:
+     * Your frontend is normally running on Live Server
+     * at 127.0.0.1:5500.
+     *
+     * The Node.js backend uses the same hostname on port 3000.
+     */
+
+    const API_HOST = window.location.hostname || "localhost";
+    const API_URL = `http://${API_HOST}:3000`;
+
+
+    let allGuests = [];
+
+    let guestLoadInProgress = false;
+
+
+    /*
+     * DISPLAY GUESTS
+     */
+
+    function displayGuests(guests) {
+
+        const tableBody =
+            document.getElementById("guestTableBody");
+
+        const guestCount =
+            document.getElementById("guestCount");
+
+
+        if (!Array.isArray(guests) || guests.length === 0) {
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="table-message">
+                        No guest records found.
+                    </td>
+                </tr>
+            `;
+
+            guestCount.textContent =
+                "Showing 0 guest records.";
+
+            return;
+        }
+
+
+        tableBody.innerHTML = guests.map(guest => {
+
+            const gender =
+                String(guest.gender || "")
+                    .trim()
+                    .toLowerCase();
+
+
+            let genderText = "Not recorded";
+
+            let genderClass =
+                "gender-not-recorded";
+
+
+            if (gender === "male") {
+
+                genderText = "Male";
+                genderClass = "gender-male";
+
+            } else if (gender === "female") {
+
+                genderText = "Female";
+                genderClass = "gender-female";
+
+            }
+
+
+            const registeredDate =
+                guest.created_at
+                    ? new Date(guest.created_at)
+                        .toLocaleDateString()
+                    : "Not available";
+
+
+            return `
+
+                <tr>
+
+                    <td>
+                        ${guest.guest_id ?? ""}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(guest.full_name || "Not provided")}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(guest.email || "Not provided")}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(guest.phone || "Not provided")}
+                    </td>
+
+                    <td class="${genderClass}">
+                        ${genderText}
+                    </td>
+
+                    <td>
+                        ${escapeHTML(guest.address || "Not provided")}
+                    </td>
+
+                    <td>
+                        ${registeredDate}
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+
+        guestCount.textContent =
+            `Showing ${guests.length} guest record${guests.length === 1 ? "" : "s"}.`;
+
+    }
+
+
+    /*
+     * PROTECT TABLE FROM HTML ENTERED
+     * INTO DATABASE FIELDS
+     */
+
+    function escapeHTML(value) {
+
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+
+    /*
+     * LOAD GUESTS
+     */
+
+    async function loadGuests() {
+
+        if (guestLoadInProgress) return;
+
+
+        guestLoadInProgress = true;
+
+
+        const tableBody =
+            document.getElementById("guestTableBody");
+
+
+        const refreshButton =
+            document.getElementById("refreshButton");
+
+
+        refreshButton.disabled = true;
+
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/api/guests`,
+                {
+                    cache: "no-store",
+                    credentials: "include"
+                }
+            );
+
+
+            const result =
+                await response.json();
+
+
+            if (
+                !response.ok ||
+                !result.success ||
+                !Array.isArray(result.guests)
+            ) {
+
+                throw new Error(
+                    "Unable to load guest records."
+                );
+
+            }
+
+
+            /*
+             * KEEP ALL GUEST RECORDS
+             */
+
+            allGuests = result.guests;
+
+
+            /*
+             * TOTAL GUESTS
+             */
+
+            document.getElementById(
+                "totalGuests"
+            ).textContent = allGuests.length;
+
+
+            /*
+             * MALE GUESTS
+             */
+
+            const maleCount =
+                allGuests.filter(guest =>
+                    String(guest.gender || "")
+                        .trim()
+                        .toLowerCase() === "male"
+                ).length;
+
+
+            document.getElementById(
+                "maleGuests"
+            ).textContent = maleCount;
+
+
+            /*
+             * FEMALE GUESTS
+             */
+
+            const femaleCount =
+                allGuests.filter(guest =>
+                    String(guest.gender || "")
+                        .trim()
+                        .toLowerCase() === "female"
+                ).length;
+
+
+            document.getElementById(
+                "femaleGuests"
+            ).textContent = femaleCount;
+
+
+            /*
+             * SEARCH
+             */
+
+            const searchValue =
+                document.getElementById(
+                    "guestSearch"
+                ).value
+                    .toLowerCase()
+                    .trim();
+
+
+            const filteredGuests =
+                allGuests.filter(guest =>
+
+                    String(guest.full_name || "")
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                    ||
+
+                    String(guest.email || "")
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                    ||
+
+                    String(guest.phone || "")
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                );
+
+
+            displayGuests(filteredGuests);
+
+
+        } catch (error) {
+
+            tableBody.innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="table-message">
+
+                        ${escapeHTML(error.message)}
+
+                        <br><br>
+
+                        Make sure the Node.js backend
+                        is running on port 3000.
+
+                    </td>
+
+                </tr>
+
+            `;
+
+
+            document.getElementById(
+                "guestCount"
+            ).textContent =
+                "Unable to retrieve guest records.";
+
+
+            console.error(
+                "Guest loading error:",
+                error
+            );
+
+
+        } finally {
+
+            refreshButton.disabled = false;
+
+            guestLoadInProgress = false;
+
+        }
+
+    }
+
+
+    /*
+     * SEARCH AS USER TYPES
+     */
+
+    document
+        .getElementById("guestSearch")
+        .addEventListener("input", function () {
+
+            const searchValue =
+                this.value
+                    .toLowerCase()
+                    .trim();
+
+
+            const filteredGuests =
+                allGuests.filter(guest =>
+
+                    String(guest.full_name || "")
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                    ||
+
+                    String(guest.email || "")
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                    ||
+
+                    String(guest.phone || "")
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                );
+
+
+            displayGuests(filteredGuests);
+
+        });
+
+
+    /*
+     * REFRESH BUTTON
+     */
+
+    document
+        .getElementById("refreshButton")
+        .addEventListener(
+            "click",
+            loadGuests
+        );
+
+
+    /*
+     * LOAD GUESTS WHEN PAGE OPENS
+     */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        loadGuests
+    );
+
+</script>
+
+</body>
+</html>
+```

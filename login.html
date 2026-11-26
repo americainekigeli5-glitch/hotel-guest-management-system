@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Hotel Guest Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf2ff 0%, #f6f7fb 100%);
+            color: #12324a;
+        }
+
+        .auth-shell {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 18px;
+        }
+
+        .auth-card {
+            width: min(100%, 460px);
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 24px 50px rgba(8, 35, 60, 0.12);
+            padding: 32px 28px;
+        }
+
+        .auth-card h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 4vw, 2.4rem);
+            color: #08233c;
+        }
+
+        .auth-card p {
+            margin: 0 0 20px;
+            color: #42576d;
+        }
+
+        .auth-form {
+            display: grid;
+            gap: 14px;
+        }
+
+        .auth-form label {
+            display: grid;
+            gap: 6px;
+            font-weight: 600;
+            color: #08233c;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d0d9e6;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .auth-form button,
+        .login-success button {
+            width: 100%;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: #08233c;
+            color: white;
+            padding: 14px 18px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .auth-form button:hover,
+        .login-success button:hover {
+            background: #0d2f52;
+        }
+
+        .auth-form button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .muted-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #0f467c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-message {
+            min-height: 22px;
+            margin: 8px 0 0;
+            font-weight: 600;
+            color: #c72626;
+        }
+
+        .auth-message.success {
+            color: #167b3f;
+        }
+
+        .auth-form[hidden],
+        .login-success[hidden] {
+            display: none;
+        }
+
+        .login-success {
+            display: grid;
+            gap: 14px;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .login-success-icon {
+            display: grid;
+            width: 58px;
+            height: 58px;
+            place-items: center;
+            border-radius: 50%;
+            color: #167b3f;
+            background: #e8f6ed;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .login-success h2 {
+            margin: 0;
+            color: #08233c;
+        }
+
+        .login-success p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-shell">
+
+    <div class="auth-card">
+
+        <h1 id="authTitle">Welcome back</h1>
+
+        <p id="loginIntro">
+            Sign in to continue with your booking.
+        </p>
+
+        <form id="loginForm" class="auth-form">
+
+            <label>
+                Email Address
+
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+            </label>
+
+            <label>
+                Password
+
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </label>
+
+            <button id="loginButton" type="submit">
+                Login
+            </button>
+
+            <p
+                id="message"
+                class="auth-message"
+                role="status"
+                aria-live="polite">
+            </p>
+
+        </form>
+
+        <section
+            id="loginSuccess"
+            class="login-success"
+            role="status"
+            hidden>
+
+            <span class="login-success-icon">
+                ✓
+            </span>
+
+            <h2>Login successful</h2>
+
+            <p>
+                You are signed in.
+                Continue to choose your dates and confirm your stay.
+            </p>
+
+            <button
+                id="continueButton"
+                type="button">
+                Continue to booking
+            </button>
+
+        </section>
+
+        <p id="registerPrompt">
+
+            New here?
+
+            <a
+                id="registerLink"
+                class="muted-link"
+                href="register.html">
+                Create an account
+            </a>
+
+        </p>
+
+        <p>
+            <a class="muted-link" href="index.html">
+                Back to home
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================================================
+   BACKEND API
+   ========================================================= */
+
+const API_HOST = window.location.hostname || "localhost";
+const API_URL = `http://${API_HOST}:3000`;
+
+
+/* =========================================================
+   URL / BOOKING INFORMATION
+   ========================================================= */
+
+const searchParams =
+    new URLSearchParams(window.location.search);
+
+const requestedRoomId =
+    searchParams.get("room_id");
+
+
+if (/^\d+$/.test(requestedRoomId || "")) {
+
+    document.getElementById("registerLink").href =
+        `register.html?room_id=${encodeURIComponent(requestedRoomId)}`;
+
+}
+
+
+function getBookingUrl() {
+
+    const roomQuery =
+        /^\d+$/.test(requestedRoomId || "")
+            ? `?room_id=${encodeURIComponent(requestedRoomId)}`
+            : "";
+
+    return `booking.html${roomQuery}`;
+}
+
+
+/* =========================================================
+   READ SERVER RESPONSE SAFELY
+   ========================================================= */
+
+async function readResponse(response) {
+
+    const text = await response.text();
+
+    console.log(
+        "Backend response:",
+        response.status,
+        text
+    );
+
+    if (!text.trim()) {
+
+        throw new Error(
+            "The backend returned an empty response. " +
+            "Make sure the Node.js server is running on port 3000."
+        );
+
+    }
+
+    try {
+
+        return JSON.parse(text);
+
+    } catch (error) {
+
+        console.error(
+            "Invalid backend response:",
+            text
+        );
+
+        throw new Error(
+            "The backend returned an invalid response."
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CONFIRM LOGIN SESSION
+   ========================================================= */
+
+async function confirmLoginSession() {
+
+    const response = await fetch(
+        `${API_URL}/api/auth/me`,
+        {
+            method: "GET",
+            credentials: "include",
+            cache: "no-store",
+            headers: {
+                "Accept": "application/json"
+            }
+        }
+    );
+
+    const result = await readResponse(response);
+
+    if (!response.ok || !result.authenticated) {
+        throw new Error(
+            "Login succeeded, but your session could not be confirmed. " +
+            "Please check your connection and try again."
+        );
+    }
+
+    return result;
+}
+
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+document
+    .getElementById("loginForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const email =
+                document
+                    .getElementById("email")
+                    .value
+                    .trim()
+                    .toLowerCase();
+
+            const password =
+                document
+                    .getElementById("password")
+                    .value;
+
+            const message =
+                document.getElementById("message");
+
+            const loginButton =
+                document.getElementById("loginButton");
+
+            message.textContent = "";
+
+            message.classList.remove("success");
+
+            loginButton.disabled = true;
+
+            loginButton.textContent =
+                "Logging in...";
+
+            try {
+
+                console.log(
+                    "Sending login request to:",
+                    `${API_URL}/api/auth/login`
+                );
+
+                const response =
+                    await fetch(
+                        `${API_URL}/api/auth/login`,
+                        {
+                            method: "POST",
+
+                            credentials: "include",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json",
+
+                                "Accept":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+                                email: email,
+                                password: password
+                            })
+                        }
+                    );
+
+                const result =
+                    await readResponse(response);
+
+                console.log(
+                    "Login result:",
+                    result
+                );
+
+                if (
+                    !response.ok ||
+                    !result.success
+                ) {
+
+                    throw new Error(
+                        result.message ||
+                        "Login failed."
+                    );
+
+                }
+
+                await confirmLoginSession();
+
+                /* =========================================
+                   LOGIN SUCCESS - AUTOMATIC REDIRECT
+                   ========================================= */
+
+                console.log("Login successful!");
+
+                message.textContent =
+                    "Login successful! Redirecting to booking...";
+
+                message.classList.add("success");
+
+                window.location.replace(
+                    getBookingUrl()
+                );
+
+                return;
+
+            } catch (error) {
+
+                console.error(
+                    "Login error:",
+                    error
+                );
+
+                message.textContent =
+                    error.message ||
+                    "Unable to log in.";
+
+                loginButton.disabled = false;
+
+                loginButton.textContent =
+                    "Login";
+
+            }
+
+        }
+    );
+
+
+/* =========================================================
+   CONTINUE TO BOOKING
+   Retained as a fallback.
+   ========================================================= */
+
+document
+    .getElementById("continueButton")
+    .addEventListener(
+        "click",
+        function() {
+
+            window.location.assign(
+                getBookingUrl()
+            );
+
+        }
+    );
+
+
+</script>
+
+</body>
+</html>

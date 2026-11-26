@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Hotel Guest Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #26384a;
+        }
+
+        .site-header {
+            background: #102b46;
+            color: white;
+            padding: 22px 5%;
+            border-bottom: 4px solid #d5a84c;
+        }
+
+        .site-header h1 {
+            margin: 0 0 18px;
+        }
+
+        .site-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .site-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .site-nav a:hover,
+        .site-nav a.active {
+            background: #d5a84c;
+            color: #102b46;
+        }
+
+        .about-hero {
+            min-height: 340px;
+            display: flex;
+            align-items: center;
+            padding: 45px 8%;
+            color: white;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(9, 30, 50, .92),
+                    rgba(9, 30, 50, .35)
+                ),
+                url("images/hotel-room-banner.jpg")
+                center / cover no-repeat;
+        }
+
+        .about-hero-content {
+            max-width: 650px;
+        }
+
+        .about-hero small {
+            color: #e5bd6b;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .about-hero h2 {
+            font-size: 42px;
+            margin: 15px 0;
+        }
+
+        .about-hero p {
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .about-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+        }
+
+        .about-intro h2,
+        .section-heading h2 {
+            color: #102b46;
+        }
+
+        .about-intro p,
+        .section-heading p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            width: 100%;
+            min-height: 270px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .mission-card {
+            background: white;
+            padding: 28px;
+            border-radius: 11px;
+            border-top: 4px solid #d5a84c;
+            box-shadow: 0 4px 14px rgba(0,0,0,.05);
+        }
+
+        .mission-card h3 {
+            color: #102b46;
+        }
+
+        .mission-card p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .services-section {
+            margin-top: 55px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0,0,0,.05);
+        }
+
+        .service-card .icon {
+            font-size: 30px;
+        }
+
+        .service-card h3 {
+            color: #102b46;
+        }
+
+        .service-card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .about-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 22px;
+            background: #d5a84c;
+            color: #102b46;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .about-button:hover {
+            background: #e5bd6b;
+        }
+
+        .about-footer {
+            background: #102b46;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 55px;
+        }
+
+        @media (max-width: 750px) {
+            .about-intro,
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-hero h2 {
+                font-size: 31px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-intro {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <h1>Hotel Guest Management System</h1>
+
+    <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="services.html">Services</a>
+        <a href="guests.html">Guests</a>
+        <a href="form.html">Register Guest</a>
+        <a href="booking.html">Room Booking</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+</header>
+
+
+<section class="about-hero">
+
+    <div class="about-hero-content">
+
+        <small>COMFORT • QUALITY • HOSPITALITY</small>
+
+        <h2>About Our Hotel</h2>
+
+        <p>
+            Welcome to our hotel. We are committed to
+            providing an organized booking experience
+            and quality guest services.
+        </p>
+
+        <a href="rooms.html" class="about-button">
+            Explore Our Rooms
+        </a>
+
+    </div>
+
+</section>
+
+
+<main class="container">
+
+    <section class="about-intro">
+
+        <div>
+
+            <h2>Welcome to Our Hotel</h2>
+
+            <p>
+                Our hotel is focused on providing guests
+                with a comfortable and welcoming experience.
+                We aim to make room reservations and guest
+                services easier and more organized.
+            </p>
+
+            <p>
+                Our hotel brings together thoughtful service,
+                comfortable rooms and simple reservations
+                come together to make every stay feel welcoming.
+            </p>
+
+            <a href="contact.html" class="about-button">
+                Contact Us
+            </a>
+
+        </div>
+
+        <div>
+
+            <img
+                src="images/hotel-room-banner.jpg"
+                alt="Comfortable hotel bedroom"
+                class="about-image"
+            >
+
+        </div>
+
+    </section>
+
+
+    <section class="mission-grid">
+
+        <div class="mission-card">
+
+            <h3>Our Mission</h3>
+
+            <p>
+                Our mission is to make every stay more comfortable
+                through attentive service and thoughtful hotel
+                experiences.
+            </p>
+
+        </div>
+
+        <div class="mission-card">
+
+            <h3>Our Vision</h3>
+
+            <p>
+                Our vision is to be a welcoming place in Kigali,
+                known for dependable service and memorable stays.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="services-section">
+
+        <div class="section-heading">
+
+            <h2>Our Services</h2>
+
+            <p>
+                Discover the thoughtful services and facilities
+                available during your stay.
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="icon">👤</div>
+                <h3>Guest Registration</h3>
+                <p>
+                    Record and manage guest personal
+                    information and contact details.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🛏️</div>
+                <h3>Room Management</h3>
+                <p>
+                    View hotel rooms, their categories,
+                    prices and availability status.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">📅</div>
+                <h3>Room Reservations</h3>
+                <p>
+                    Record guest bookings, selected rooms
+                    and reservation dates.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">📝</div>
+                <h3>Guest Information</h3>
+                <p>
+                    Keep guest records organized and
+                    accessible to authorized staff.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🔑</div>
+                <h3>Check-in Management</h3>
+                <p>
+                    Support the recording and management
+                    of guest arrivals.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🚪</div>
+                <h3>Check-out Management</h3>
+                <p>
+                    Support the recording of guest
+                    departures and room status updates.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="about-footer">
+
+    <p>
+        &copy; 2026 Hotel Guest Management System.
+        All rights reserved.
+    </p>
+
+</footer>
+
+
+</body>
+</html>
